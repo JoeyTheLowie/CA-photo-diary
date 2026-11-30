@@ -1,6 +1,13 @@
 {
  "blocks": [
   {
+   "id": "z3xzc2",
+   "t": "single",
+   "p": [
+    "9462e08b"
+   ]
+  },
+  {
    "id": "qpvjkb",
    "t": "photo-text",
    "p": [
@@ -21,11 +28,12 @@
    "id": "cvhbx7",
    "t": "full",
    "p": [
-    "9462e08b"
+    null
    ]
   }
  ],
  "desktop": [
+  "z3xzc2",
   "cvhbx7",
   "qpvjkb",
   "abpea7"
