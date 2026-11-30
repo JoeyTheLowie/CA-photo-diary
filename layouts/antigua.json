@@ -1,0 +1,42 @@
+{
+ "blocks": [
+  {
+   "id": "ub11wm",
+   "t": "single",
+   "p": [
+    "9462e08b"
+   ]
+  },
+  {
+   "id": "qpvjkb",
+   "t": "photo-text",
+   "p": [
+    "09b9a831"
+   ],
+   "side": "right",
+   "h": "Fireworks every day",
+   "b": "Accompanied by sharp contrasts. In yesterday's example: two 7, maybe 8 year old kids trying to sell stuff at 01:30AM in front of a very mid bar. Rough."
+  },
+  {
+   "id": "abpea7",
+   "t": "full",
+   "p": [
+    "e6d7ce68"
+   ]
+  },
+  {
+   "id": "cvhbx7",
+   "t": "full",
+   "p": [
+    null
+   ]
+  }
+ ],
+ "desktop": [
+  "ub11wm",
+  "cvhbx7",
+  "qpvjkb",
+  "abpea7"
+ ],
+ "captions": {}
+}
