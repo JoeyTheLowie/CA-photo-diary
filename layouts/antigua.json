@@ -1,13 +1,6 @@
 {
  "blocks": [
   {
-   "id": "z3xzc2",
-   "t": "single",
-   "p": [
-    "9462e08b"
-   ]
-  },
-  {
    "id": "qpvjkb",
    "t": "photo-text",
    "p": [
@@ -23,12 +16,41 @@
    "p": [
     "e6d7ce68"
    ]
+  },
+  {
+   "id": "ghosbi",
+   "t": "quote",
+   "h": "\n"
+  },
+  {
+   "id": "kja3te",
+   "t": "full",
+   "p": [
+    null
+   ]
+  },
+  {
+   "id": "0lktn4",
+   "t": "full",
+   "p": [
+    null
+   ]
+  },
+  {
+   "id": "npf3rh",
+   "t": "full",
+   "p": [
+    "9462e08b"
+   ]
   }
  ],
  "desktop": [
-  "z3xzc2",
+  "npf3rh",
   "qpvjkb",
-  "abpea7"
+  "abpea7",
+  "ghosbi",
+  "kja3te",
+  "0lktn4"
  ],
  "captions": {}
 }
