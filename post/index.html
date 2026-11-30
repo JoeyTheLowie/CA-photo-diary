@@ -222,7 +222,7 @@ function allPhotos(){
   return out;
 }
 const blocksOf=id=>S[id]?S[id].blocks:(diary.layouts&&diary.layouts[id]?diary.layouts[id].blocks:[]);
-function placedIn(id){return new Set(blocksOf(id).flatMap(b=>b.p||[]).filter(Boolean))}
+function placedIn(id){const L=id===stop&&S[id]&&S[id].desktop?visibleBlocks():blocksOf(id);return new Set(L.flatMap(b=>b.p||[]).filter(Boolean))}   /* separate layouts: the tray shows what this view hasn't placed yet */
 function placedAnywhere(){const s=new Set();for(const x of trip.stops)for(const h of placedIn(x.id))s.add(h);return s}
 function trayList(){const used=placedAnywhere();return [...allPhotos().values()].filter(p=>!used.has(p.hash))}
 
@@ -236,7 +236,7 @@ addEventListener('message',e=>{
 function render(){
   if(!ready||!stop)return;
   const s=st(),photos=[...allPhotos().values()];
-  $('pv').contentWindow.postMessage({diary:{photos,layouts:{[stop]:{blocks:s.blocks,desktop:s.desktop,captions:s.captions}}},edit:{stop,sel,focus:focusId}},location.origin);
+  $('pv').contentWindow.postMessage({diary:{photos,layouts:{[stop]:{blocks:s.blocks,desktop:s.desktop,phone:s.phone,captions:s.captions}}},edit:{stop,sel,focus:focusId}},location.origin);
   focusId=null;drawSide();
 }
 function sizeStage(){
@@ -251,24 +251,34 @@ function sizeStage(){
   $('stageLabel').textContent=view==='phone'?'Phone, 390 px wide':`Laptop, 1280 px wide, shown at ${Math.round(s*100)}%`+(dev?' · desktop order':'');
 }
 addEventListener('resize',sizeStage);
-$('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;store.set('diary.view',view);sizeStage()};
+$('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;store.set('diary.view',view);sizeStage();if(st())drawSide()};
 $('deviate').onchange=()=>{
   const s=st();if(!s)return;
-  if($('deviate').checked){s.desktop=s.blocks.map(b=>b.id);view='desktop';store.set('diary.view',view);setStatus('Desktop has its own order now. Rearrange blocks in the Desktop view; the phone keeps its order.','ok')}
-  else{s.desktop=null;setStatus('Desktop uses the phone order again.','ok')}
+  /* deviating = two separate layouts: desktop gets its own copy of every block, so nothing done in one view touches the other */
+  if($('deviate').checked){s.phone=s.blocks.map(b=>b.id);const copies=s.blocks.map(b=>({...JSON.parse(JSON.stringify(b)),id:uid()}));s.blocks.push(...copies);s.desktop=copies.map(b=>b.id);view='desktop';store.set('diary.view',view);setStatus('Desktop is now its own layout (a copy of the phone one). Changes in one view no longer touch the other.','ok')}
+  else{const keep=view==='desktop'?s.desktop:s.phone;s.blocks=keep.map(id=>s.blocks.find(b=>b.id===id)).filter(Boolean);s.desktop=null;s.phone=null;setStatus(`One layout again: kept the ${view==='desktop'?'desktop':'phone'} version for both.`,'ok')}
   sizeStage();render();
 };
 
 /* the order being edited: desktop's own order in the Desktop view when deviating, otherwise the phone order */
-function order(){const s=st();return view==='desktop'&&s.desktop?s.desktop.slice():s.blocks.map(b=>b.id)}
-function setOrder(ids){const s=st();if(view==='desktop'&&s.desktop)s.desktop=ids;else s.blocks=ids.map(id=>s.blocks.find(b=>b.id===id))}
+/* when deviating, each view has its own list of blocks (desktop / phone); otherwise both use the block order */
+function order(){const s=st();return s.desktop?(view==='desktop'?s.desktop:s.phone).slice():s.blocks.map(b=>b.id)}
+function setOrder(ids){const s=st();if(s.desktop){if(view==='desktop')s.desktop=ids;else s.phone=ids}else s.blocks=ids.map(id=>s.blocks.find(b=>b.id===id))}
+function visibleBlocks(){const s=st(),ids=new Set(order());return s.blocks.filter(b=>ids.has(b.id))}
 function insertBlock(b,to){
   const s=st(),ids=order();to=Math.max(0,Math.min(to??ids.length,ids.length));
-  if(view==='desktop'&&s.desktop){s.desktop.splice(to,0,b.id);s.blocks.push(b)}
-  else{s.blocks.splice(to,0,b);if(s.desktop){const prev=s.blocks[to-1];s.desktop.splice(prev?s.desktop.indexOf(prev.id)+1:0,0,b.id)}}
+  if(s.desktop){(view==='desktop'?s.desktop:s.phone).splice(to,0,b.id);s.blocks.push(b)}
+  else s.blocks.splice(to,0,b);
   focusId=b.id;
 }
 const blk=id=>st().blocks.find(b=>b.id===id);
+/* older layouts kept one set of blocks with two orders; split them so desktop and phone are fully separate */
+function separate(S1){
+  if(!S1.desktop||S1.phone)return S1;
+  const byId=new Map(S1.blocks.map(b=>[b.id,b]));S1.phone=S1.blocks.map(b=>b.id);
+  const copies=S1.desktop.map(id=>byId.get(id)).filter(Boolean).map(b=>({...JSON.parse(JSON.stringify(b)),id:uid()}));
+  S1.blocks=S1.blocks.concat(copies);S1.desktop=copies.map(b=>b.id);return S1;
+}
 function firstEmpty(b){const j=(b.p||[]).indexOf(null);return j<0?null:{id:b.id,j}}
 function nextEmpty(after){
   const ids=order(),start=Math.max(0,ids.indexOf(after.id));
@@ -277,7 +287,7 @@ function nextEmpty(after){
   return null;
 }
 function addTemplate(key,to){const T=TEMPLATES[key];const b={id:uid(),...JSON.parse(JSON.stringify(T.b))};insertBlock(b,to);sel=firstEmpty(b);changed()}
-function unplaceHash(h){for(const b of st().blocks)if(b.p)b.p=b.p.map(x=>x===h?null:x)}
+function unplaceHash(h){for(const b of visibleBlocks())if(b.p)b.p=b.p.map(x=>x===h?null:x)}
 function place(id,j,h){unplaceHash(h);const b=blk(id);if(b&&b.p&&j<b.p.length)b.p[j]=h}
 
 function onEdit(m){
@@ -298,7 +308,7 @@ function onEdit(m){
     case 'flip':{const b=blk(m.id);if(b)b.side=b.side==='right'?'left':'right';break}
     case 'more':{const b=blk(m.id);if(b&&b.p.length<(MAXP[b.t]||1)){b.p.push(null);sel={id:b.id,j:b.p.length-1}}break}
     case 'less':{const b=blk(m.id);if(b&&b.p.length>(MINP[b.t]||1)){b.p.pop();if(sel&&sel.id===b.id&&sel.j>=b.p.length)sel=null}break}
-    case 'del':{s.blocks=s.blocks.filter(b=>b.id!==m.id);if(s.desktop)s.desktop=s.desktop.filter(x=>x!==m.id);if(sel&&sel.id===m.id)sel=null;break}
+    case 'del':{s.blocks=s.blocks.filter(b=>b.id!==m.id);if(s.desktop){s.desktop=s.desktop.filter(x=>x!==m.id);s.phone=s.phone.filter(x=>x!==m.id)}if(sel&&sel.id===m.id)sel=null;break}
     case 'text':{const b=blk(m.id);if(b){b[m.f]=m.v;updatePost()}return}   /* no re-render while typing */
     case 'blur':break;
     default:return;
@@ -377,7 +387,7 @@ addEventListener('drop',e=>{if(![...e.dataTransfer.types].includes('Files'))retu
 
 /* ---------- locations ---------- */
 function stopFor(date){const T=trip.stops;const hit=T.find(s=>s.from<=date&&date<s.to);if(hit)return hit.id;if(date<T[0].from)return T[0].id;let prev=T[0];for(const s of T)if(s.from<=date)prev=s;return prev.id}
-const json=s=>JSON.stringify({blocks:s.blocks,...(s.desktop?{desktop:s.desktop}:{}),captions:Object.fromEntries(Object.entries(s.captions).filter(([h,v])=>v&&s.blocks.some(b=>(b.p||[]).includes(h))))});
+const json=s=>JSON.stringify({blocks:s.blocks,...(s.desktop?{desktop:s.desktop,phone:s.phone}:{}),captions:Object.fromEntries(Object.entries(s.captions).filter(([h,v])=>v&&s.blocks.some(b=>(b.p||[]).includes(h))))});
 function fillStops(){
   $('stop').innerHTML=trip.stops.map(s=>{const n=blocksOf(s.id).length;return `<option value="${s.id}">${n?'● ':''}${s.name} · ${fmtD(s.from)}–${fmtD(s.to)}</option>`}).join('');
   $('stop').value=stop;
@@ -385,9 +395,9 @@ function fillStops(){
 async function openStop(id){
   stop=id;sel=null;store.set('diary.stop',id);fillStops();
   if(!S[id]){
-    S[id]={blocks:[],desktop:null,captions:{},saved:'',existed:false,loading:true};
-    try{const L=await gh(`/contents/layouts/${id}.json`,{raw:true});S[id]={blocks:(L.blocks||[]).map(b=>({...b,id:b.id||uid()})),desktop:L.desktop||null,captions:L.captions||{},existed:true}}
-    catch(e){S[id]={blocks:[],desktop:null,captions:{},existed:false};if(e.status!==404)setStatus('Could not load this location: '+e.message,'err')}
+    S[id]={blocks:[],desktop:null,phone:null,captions:{},saved:'',existed:false,loading:true};
+    try{const L=await gh(`/contents/layouts/${id}.json`,{raw:true});S[id]=separate({blocks:(L.blocks||[]).map(b=>({...b,id:b.id||uid()})),desktop:L.desktop||null,phone:L.phone||null,captions:L.captions||{},existed:true})}
+    catch(e){S[id]={blocks:[],desktop:null,phone:null,captions:{},existed:false};if(e.status!==404)setStatus('Could not load this location: '+e.message,'err')}
     S[id].saved=json(S[id]);
   }
   sizeStage();render();updatePost();

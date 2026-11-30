@@ -127,7 +127,7 @@ if (trash.length) {
 
 // Layouts: layouts/<stop-id>.json is one location's page, built on the post page.
 // {"blocks": [{"id", "t": "full|single|row|photo-text|mosaic|quote|text", "p": [hash or null...], "side": "left|right", "h", "b"}],
-//  "desktop": [block ids] (optional, a different order on wide screens), "captions": {hash: text}}
+//  "desktop": [block ids] (optional, wide screens), "phone": [block ids] (optional, phones; with both set the two views are separate layouts), "captions": {hash: text}}
 // Only photos placed in a block are shown on the site; the rest wait in the tray.
 diary.notes = [];
 diary.layouts = {};
@@ -138,7 +138,7 @@ for (const f of (await fs.readdir(LAYOUTS).catch(() => [])).sort()) {
   try {
     const L = JSON.parse(await fs.readFile(path.join(LAYOUTS, f), 'utf8'));
     const blocks = (L.blocks || []).filter(b => b && typeof b.t === 'string');
-    if (blocks.length) diary.layouts[m[1]] = {blocks, ...(Array.isArray(L.desktop) ? {desktop: L.desktop} : {}), captions: L.captions || {}};
+    if (blocks.length) diary.layouts[m[1]] = {blocks, ...(Array.isArray(L.desktop) ? {desktop: L.desktop} : {}), ...(Array.isArray(L.phone) ? {phone: L.phone} : {}), captions: L.captions || {}};
   } catch (e) { console.warn(`! layouts/${f}: ${e.message}`); }
 }
 

@@ -186,8 +186,9 @@ function render(trip, diary, EDIT) {
     pg.el.textContent = '';
     const wide = Wc >= 760, phone = Wc < 600, desk = innerWidth >= 900;
     const maxH = phone ? innerHeight * .8 : Math.min(innerHeight * .85, Wc * .9);
-    const ids = desk && pg.desktop ? pg.desktop : null;
-    const order = ids ? ids.map(id => pg.blocks.find(b => b.id === id)).filter(Boolean).concat(pg.blocks.filter(b => !ids.includes(b.id))) : pg.blocks;
+    const ids = desk && pg.desktop ? pg.desktop : !desk && pg.phone ? pg.phone : null;   /* separate desktop and phone layouts (newer) */
+    const byId = id => pg.blocks.find(b => b.id === id);
+    const order = !ids ? pg.blocks : pg.phone ? ids.map(byId).filter(Boolean) : ids.map(byId).filter(Boolean).concat(pg.blocks.filter(b => !ids.includes(b.id)));
     order.forEach((b, i) => { const el = blockEl(pg, b, Wc, wide, phone, maxH); if (el) { el.dataset.id = b.id || ''; el.dataset.i = i; pg.el.appendChild(el); } });
   }
 
@@ -211,7 +212,7 @@ function render(trip, diary, EDIT) {
     sec.innerHTML = `<div class="stop-head"><h2>${esc(s.name)}</h2><div class="meta">${esc(s.country)}<span class="dot">·</span>${fmtRange(D(s.from), D(s.to))}<span class="dot">·</span>${esc(altTxt)}</div></div>`;
     const L = layouts[s.id] || {blocks: []};
     const m = document.createElement('div'); m.className = 'rows';
-    PAGES.push({el: m, stop: s, blocks: L.blocks, desktop: L.desktop || null, captions: L.captions || {}, figs: new Map(), w: 0});
+    PAGES.push({el: m, stop: s, blocks: L.blocks, desktop: L.desktop || null, phone: L.phone || null, captions: L.captions || {}, figs: new Map(), w: 0});
     sec.appendChild(m); host.appendChild(sec);
   });
   /* next up = the first stop after the last one with photos that isn't over yet (photos added early, e.g. tests, don't make it repeat) */
