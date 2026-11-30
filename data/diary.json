@@ -1,10 +1,10 @@
 {
  "photos": [
   {
-   "id": "20250528-2223-07eaca24",
-   "hash": "07eaca24",
-   "date": "2025-05-28",
-   "time": "22:23",
+   "id": "20251128-1323-9462e08b",
+   "hash": "9462e08b",
+   "date": "2025-11-28",
+   "time": "13:23",
    "stop": "antigua",
    "w": 2048,
    "h": 1365,
@@ -15,216 +15,36 @@
    ],
    "caption": "",
    "size": "normal",
-   "exif": "50 mm · f/1.2 · 1/2000 s · ISO 100",
-   "batch": "mwgsqg36",
-   "seq": 0,
-   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoUAA0APt1cpkyopSOiMAgBEBuJYwCw7BxqUPsl5wTl7e3XAADN/W/3yH+SbZ6Pb1Re3TvuYJO2O6thKoj7DkVjfJyFJpHypJhosEZeB6jLFwEXQPTrBuZ2qN+wKtxxXijffyWo630YMrrbVhX2WkAA"
-  },
-  {
-   "id": "20250528-2232-c8a5342f",
-   "hash": "c8a5342f",
-   "date": "2025-05-28",
-   "time": "22:32",
-   "stop": "antigua",
-   "w": 1365,
-   "h": 2048,
-   "sizes": [
-    640,
-    1280,
-    1365
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "50 mm · f/1.2 · 1/200 s · ISO 125",
-   "batch": "mwgsqg36",
+   "exif": "32 mm · f/9 · 30 s · ISO 100",
+   "batch": "mx3t2db5",
    "seq": 1,
-   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoUAB4APt1ep06opKMiMBgIARAbiWkAACG9a7/imxY+EYv18AD+v5cgpqzVr+77JAs/jD2Y3i6CShVRIAnDp2LKMimaYBeMTAD293fyZ2eexD5CtCWm7n24byuf2KQ9GFFbMEM2dRZ2mAAA"
+   "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoUAA0APt1cp0yopSOiMAgBEBuJZgCdEf/gIh+HWqRIIThIgAD+5eV03Mi9irf4waJGYXZ8QvX3DeC6ifonWrIFbxqkHWSb14fxeuKkelOmJHJ48MoXaWdKTAncNgAA"
   },
   {
-   "id": "20250528-2246-d7e39403",
-   "hash": "d7e39403",
-   "date": "2025-05-28",
-   "time": "22:46",
+   "id": "20261130-1454-09b9a831",
+   "hash": "09b9a831",
+   "date": "2026-11-30",
+   "time": "14:54",
    "stop": "antigua",
-   "w": 2048,
-   "h": 1365,
-   "sizes": [
-    640,
-    1280,
-    2048
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "50 mm · f/1.2 · 1/320 s · ISO 400",
-   "batch": "mwgsqg36",
-   "seq": 2,
-   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoUAA0APt1apkyopSOiMAgBEBuJaQAAVQEHyftngH+74LMAAP7svY/PyBjzLPaJT+jXf3FclIUhUwujAxQsqlOrOLz0VS0jOsPQvCyx4ep9Oy5gX9lKvKJ9XqfC0SRPoaeMd9AA"
-  },
-  {
-   "id": "20250528-2303-0aba65f7",
-   "hash": "0aba65f7",
-   "date": "2025-05-28",
-   "time": "23:03",
-   "stop": "antigua",
-   "w": 2048,
-   "h": 1365,
-   "sizes": [
-    640,
-    1280,
-    2048
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "50 mm · f/1.6 · 1/125 s · ISO 1250",
-   "batch": "mwgsqg36",
-   "seq": 3,
-   "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoUAA0APt1cpkyopSOiMAgBEBuJaQAAN5AkDYVYcYNSAAD3gwaPODph/VYnRxNplu3KlxcP2ZgltPSMAvy2ZJSsrJa3DqcWm4IV2Elyl1mlm8ZdxAAAAA=="
-  },
-  {
-   "id": "20250529-0445-0412800e",
-   "hash": "0412800e",
-   "date": "2025-05-29",
-   "time": "04:45",
-   "stop": "antigua",
-   "w": 2048,
-   "h": 1365,
-   "sizes": [
-    640,
-    1280,
-    2048
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "50 mm · f/1.2 · 1/2000 s · ISO 125",
-   "batch": "mwgsqg36",
-   "seq": 4,
-   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoUAA0APt1apkyopSOiMAgBEBuJYgC/OCFdbH9acOU6iPR0AAD+6NUmrisd2dI5Ncjt0fnz1q/XTzaEKiuHeKWJKO7uRohvUQw9Gbh2OxPx6R/CsdEITKLieHxtZJaW/PlnFpWBwwh/n+4XthkIAAAA"
-  },
-  {
-   "id": "20250529-0450-89df4a81",
-   "hash": "89df4a81",
-   "date": "2025-05-29",
-   "time": "04:50",
-   "stop": "antigua",
-   "w": 2048,
-   "h": 1365,
-   "sizes": [
-    640,
-    1280,
-    2048
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "50 mm · f/1.2 · 1/800 s · ISO 125",
-   "batch": "mwgsqg36",
-   "seq": 5,
-   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoUAA0APt1cpkyopSOiMAgBEBuJYwDCgBeYyU/WGBg1tGKAAP70MseOVNsvNRyVsMhibtWRzw/CSpJjHvrcTK3ZfuyTO5A//OehgmQX8YLaWD1YQbWr9T9LIjNZzvWxZOdN0HbAyAA="
-  },
-  {
-   "id": "20261022-2109-572a7f83",
-   "hash": "572a7f83",
-   "date": "2026-10-22",
-   "time": "21:09",
-   "stop": "antigua",
-   "w": 1365,
+   "w": 1364,
    "h": 2048,
    "sizes": [
     640,
     1280,
-    1365
+    1364
    ],
    "caption": "",
    "size": "normal",
-   "exif": "70 mm · f/2.8 · 1/200 s · ISO 4000",
-   "batch": "mwgs9woo",
-   "seq": 6,
-   "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASoUAB4APt1cpUyopSOiMAgBEBuJQBWF8dA6K/7hF4uZU0RaF/tvurBAAP7r8oLsB+FbBKmeThn+W/8ZO8xNq+c1WNQCfg2fYw3XiZwMeKG79wpRq6MStsOkJKsa1DLcU11F3SYDDaxu+ht6x6BdL9dOYiHMjfd3j1KtfAAA"
-  },
-  {
-   "id": "20261022-2211-1b19b4a5",
-   "hash": "1b19b4a5",
-   "date": "2026-10-22",
-   "time": "22:11",
-   "stop": "antigua",
-   "w": 1365,
-   "h": 2048,
-   "sizes": [
-    640,
-    1280,
-    1365
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "62 mm · f/7.1 · 1/8 s · ISO 500",
-   "batch": "mwgs9woo",
-   "seq": 1,
-   "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBQCdASoUAB4APt1orVEopaQiqAgBEBuJZQC7Ef/gm7UR0jCN6RpjQJF+M3F6xZ3gAAD+/KfXGeg3XRzSydtbNjDjk3JQo/0W5oNZZgFbiDsAjsK5oCTTxKHkWss+DmyUwPqZYea5tIeSl/sSi7lctf8mLJ1224sta44b53pdVwHHYzvSDNH6CH/m3i0AAAA="
-  },
-  {
-   "id": "20261022-2252-2b921a71",
-   "hash": "2b921a71",
-   "date": "2026-10-22",
-   "time": "22:52",
-   "stop": "antigua",
-   "w": 1365,
-   "h": 2048,
-   "sizes": [
-    640,
-    1280,
-    1365
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "50 mm · f/1.2 · 1/200 s · ISO 800",
-   "batch": "mwgs9woo",
-   "seq": 3,
-   "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBQCdASoUAB4APtVWpEyoJKOiN/VYAQAaiWkAALvviY09Rd/btijwQlIFN6EpGVcAAP74tFrOXa2McKV7HMYKcghTOORVUZndQ/oIEpzWD//SbxKct6y/8osB8EK8haSMsVi3BhhgvPsHOs174JSWgPxIjxk/fkIAAA=="
-  },
-  {
-   "id": "20261022-2323-3ece85f2",
-   "hash": "3ece85f2",
-   "date": "2026-10-22",
-   "time": "23:23",
-   "stop": "antigua",
-   "w": 2048,
-   "h": 1365,
-   "sizes": [
-    640,
-    1280,
-    2048
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "27 mm · f/2.8 · 1/125 s · ISO 125",
-   "batch": "mwgs9woo",
+   "exif": "",
+   "batch": "mx3t2db5",
    "seq": 0,
-   "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoUAA0APt1apkyopSOiMAgBEBuJbACdL1AB0aq8WLH/xUuQAAD+9XU0ZCXvJ+Guj0RHcrZGYnNPowi69sthPr5u4RwJvB+EAjjkPUvIAAA="
+   "lqip": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACwBQCdASoUAB4APt1iq0+opSOiKAqpEBuJZgC7L0iFm39WghUefrLJ9bCc+Dt0W+j9Q9ruSgAA/v1W5LawX0/VLUzkggugi5qqdKit4cwVoPzzQc/bMas/f2R6ayJyvmsC5xJ4fo9GBxQCAXyH/2II2EUA5TYpXeUwOoTZMT7rycFpL2SHdfP/R6iwGzlKEEt+NmI+9wakF/Dl3PzKkwFVVkLlUU1X/awW5F9Aantho/ISCKPXL710GiAAAA=="
   },
   {
-   "id": "20261022-2329-163de518",
-   "hash": "163de518",
-   "date": "2026-10-22",
-   "time": "23:29",
-   "stop": "antigua",
-   "w": 1365,
-   "h": 2048,
-   "sizes": [
-    640,
-    1280,
-    1365
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "32 mm · f/2.8 · 1/160 s · ISO 1000",
-   "batch": "mwgs9woo",
-   "seq": 2,
-   "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwBACdASoUAB4APt1co00opSMiMBgMARAbiWcAAI91mIbHl6ygKuyQD09dQXWgAP734tPC6QRqEcUXV9rpTrJ3fe3BgGimCTKe+2KAmgiZwj4jfMgnHtE4hPlG6PQQH3nRpsQG4t9uAA=="
-  },
-  {
-   "id": "20261023-0055-d3a205d4",
-   "hash": "d3a205d4",
-   "date": "2026-10-23",
-   "time": "00:55",
+   "id": "20261130-1536-e6d7ce68",
+   "hash": "e6d7ce68",
+   "date": "2026-11-30",
+   "time": "15:36",
    "stop": "antigua",
    "w": 2048,
    "h": 1365,
@@ -235,52 +55,55 @@
    ],
    "caption": "",
    "size": "normal",
-   "exif": "50 mm · f/1.2 · 1/250 s · ISO 400",
-   "batch": "mwgs9woo",
-   "seq": 7,
-   "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoUAA0APt1cpkyopSOiMAgBEBuJYwDCgB8xQ/qT4iagAP7ytNQdYBDukF983nZkIzq2LgeRJeevtAnD/fqRogYH3U0ncVgRUTzA1bAOVN/cAAAA"
-  },
-  {
-   "id": "20261023-0109-cc7d7962",
-   "hash": "cc7d7962",
-   "date": "2026-10-23",
-   "time": "01:09",
-   "stop": "antigua",
-   "w": 1365,
-   "h": 2048,
-   "sizes": [
-    640,
-    1280,
-    1365
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "50 mm · f/1.2 · 1/400 s · ISO 1600",
-   "batch": "mwgs9woo",
-   "seq": 5,
-   "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwBACdASoUAB4APt1apE0opKMiMBgMARAbiUAABc2jsqN7n4ZRSScS6pt8OD6b4AAA/vGAb2EPXtt7Ouh7enWVdDsl/BpPQ9MEf9nyO++AbaQj9G0QrcalEADxKrvZEW7SOrHB4w2loAcugmqOowTUrSEbefYLH0+N9eQljp8i/CQAAAA="
-  },
-  {
-   "id": "20261023-0208-59ff2d60",
-   "hash": "59ff2d60",
-   "date": "2026-10-23",
-   "time": "02:08",
-   "stop": "antigua",
-   "w": 1365,
-   "h": 2048,
-   "sizes": [
-    640,
-    1280,
-    1365
-   ],
-   "caption": "",
-   "size": "normal",
-   "exif": "50 mm · f/1.4 · 1/250 s · ISO 500",
-   "batch": "mwgs9woo",
-   "seq": 4,
-   "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwBACdASoUAB4APt1WqEyopCQiMBgMARAbiWcAw3AJUVBEABAg57aqq+kCgAD+8tz+D6ySSbzfOrZdf91ewKYAEuzcu8OB0LPUTF5zgkkyI7unLFCB/C0DO3GYnKY+8AA="
+   "exif": "",
+   "batch": "mx3t2db5",
+   "seq": 2,
+   "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoUAA0APt1cpkyopSOiMAgBEBuJQBOmUGQ6iS7gjH24YQEPAAD+7D7hETrGii2C+78OLAh7kB/Dx5CUiQ8kyRLj6Di0Psaz6RpmYGY6dTlCHhhsL4aBq0lBk27RAAAA"
   }
  ],
  "notes": [],
- "layouts": {}
+ "layouts": {
+  "antigua": {
+   "blocks": [
+    {
+     "id": "ub11wm",
+     "t": "single",
+     "p": [
+      "9462e08b"
+     ]
+    },
+    {
+     "id": "qpvjkb",
+     "t": "photo-text",
+     "p": [
+      "09b9a831"
+     ],
+     "side": "right",
+     "h": "Fireworks every day",
+     "b": "Accompanied by sharp contrasts. In yesterday's example: two 7, maybe 8 year old kids trying to sell stuff at 01:30AM in front of a very mid bar. Rough."
+    },
+    {
+     "id": "abpea7",
+     "t": "full",
+     "p": [
+      "e6d7ce68"
+     ]
+    },
+    {
+     "id": "cvhbx7",
+     "t": "full",
+     "p": [
+      null
+     ]
+    }
+   ],
+   "desktop": [
+    "ub11wm",
+    "cvhbx7",
+    "qpvjkb",
+    "abpea7"
+   ],
+   "captions": {}
+  }
+ }
 }
