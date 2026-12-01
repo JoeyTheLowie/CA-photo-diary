@@ -11,46 +11,158 @@
    "b": "& sharp contrasts. In yesterday's example: two 8-9 year old kids trying to sell stuff at 1:30AM in front of a very mid bar. Rough."
   },
   {
-   "id": "abpea7",
+   "id": "3tpa8w",
+   "t": "full",
+   "p": [
+    "9462e08b"
+   ]
+  },
+  {
+   "id": "hs1vlp",
+   "t": "photo-text",
+   "p": [
+    "09b9a831"
+   ],
+   "side": "right",
+   "h": "Fireworks every day",
+   "b": "& sharp contrasts. In yesterday's example: two 8-9 year old kids trying to sell stuff at 1:30AM in front of a very mid bar. Rough."
+  },
+  {
+   "id": "kzb5fv",
    "t": "full",
    "p": [
     "e6d7ce68"
    ]
   },
   {
-   "id": "ghosbi",
+   "id": "y2nn21",
    "t": "quote",
    "h": "\n"
   },
   {
-   "id": "kja3te",
+   "id": "bna891",
    "t": "full",
    "p": [
     null
    ]
   },
   {
-   "id": "0lktn4",
+   "id": "sbre23",
    "t": "full",
    "p": [
     null
    ]
   },
   {
-   "id": "npf3rh",
-   "t": "full",
+   "id": "lqgya5",
+   "t": "mosaic",
+   "p": [
+    null,
+    null,
+    null
+   ],
+   "side": "left"
+  },
+  {
+   "id": "jjnqh4",
+   "t": "single",
    "p": [
     "9462e08b"
    ]
+  },
+  {
+   "id": "bqfe0x",
+   "t": "single",
+   "p": [
+    "6288f314"
+   ]
+  },
+  {
+   "id": "19d0be",
+   "t": "single",
+   "p": [
+    "01eb4c55"
+   ]
+  },
+  {
+   "id": "w3bgmk",
+   "t": "text",
+   "h": "Cobble capital of the world",
+   "b": "And somehow, just somehow my ankle's still functioning. Knock on wood for tomorrow's Acatenango run."
+  },
+  {
+   "id": "sxgm9w",
+   "t": "single",
+   "p": [
+    "d574fa28"
+   ]
+  },
+  {
+   "id": "3zu8v6",
+   "t": "mosaic",
+   "p": [
+    "b00fee91",
+    "66bd51bf",
+    "8ab1a56c"
+   ],
+   "side": "left"
+  },
+  {
+   "id": "iglan9",
+   "t": "single",
+   "p": [
+    "8c7946fb"
+   ]
+  },
+  {
+   "id": "e20jvm",
+   "t": "single",
+   "p": [
+    "acf91d5f"
+   ]
+  },
+  {
+   "id": "wmojnf",
+   "t": "single",
+   "p": [
+    "6a583bd0"
+   ]
+  },
+  {
+   "id": "5ofccq",
+   "t": "full",
+   "p": [
+    "e6d7ce68"
+   ]
+  },
+  {
+   "id": "2ix3i4",
+   "t": "quote",
+   "h": "Noche de Velas"
   }
  ],
  "desktop": [
-  "npf3rh",
+  "3tpa8w",
+  "lqgya5",
+  "hs1vlp",
+  "kzb5fv",
+  "y2nn21",
+  "bna891",
+  "sbre23"
+ ],
+ "phone": [
+  "jjnqh4",
+  "bqfe0x",
+  "19d0be",
+  "w3bgmk",
+  "sxgm9w",
+  "3zu8v6",
+  "e20jvm",
+  "iglan9",
+  "wmojnf",
   "qpvjkb",
-  "abpea7",
-  "ghosbi",
-  "kja3te",
-  "0lktn4"
+  "5ofccq",
+  "2ix3i4"
  ],
  "captions": {}
 }
