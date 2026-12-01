@@ -362,7 +362,7 @@
     {
      "id": "y2nn21",
      "t": "quote",
-     "h": "\n"
+     "h": "Noche de Velas"
     },
     {
      "id": "bna891",
@@ -382,9 +382,9 @@
      "id": "lqgya5",
      "t": "mosaic",
      "p": [
-      null,
-      null,
-      null
+      "01eb4c55",
+      "6a583bd0",
+      "8c7946fb"
      ],
      "side": "left"
     },
@@ -464,16 +464,60 @@
      "id": "2ix3i4",
      "t": "quote",
      "h": "Noche de Velas"
+    },
+    {
+     "id": "js54fd",
+     "t": "photo-text",
+     "p": [
+      "6288f314"
+     ],
+     "side": "right",
+     "h": "Cobble capital of the world",
+     "b": "And somehow, just somehow my ankle's still functioning. Knock on wood for tomorrow's Acatenango run."
+    },
+    {
+     "id": "94k81t",
+     "t": "row",
+     "p": [
+      "66bd51bf",
+      "b00fee91"
+     ]
+    },
+    {
+     "id": "v9zhqg",
+     "t": "full",
+     "p": [
+      "8ab1a56c"
+     ]
+    },
+    {
+     "id": "u632t0",
+     "t": "full",
+     "p": [
+      null
+     ]
+    },
+    {
+     "id": "0sr0ww",
+     "t": "full",
+     "p": [
+      "d574fa28"
+     ]
     }
    ],
    "desktop": [
     "3tpa8w",
     "lqgya5",
+    "js54fd",
+    "94k81t",
+    "v9zhqg",
+    "0sr0ww",
     "hs1vlp",
     "kzb5fv",
     "y2nn21",
     "bna891",
-    "sbre23"
+    "sbre23",
+    "u632t0"
    ],
    "phone": [
     "jjnqh4",
