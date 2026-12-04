@@ -37,20 +37,13 @@
   {
    "id": "y2nn21",
    "t": "quote",
-   "h": "Noche de Velas"
+   "h": "Fuego & Acatenango"
   },
   {
    "id": "bna891",
    "t": "full",
    "p": [
-    null
-   ]
-  },
-  {
-   "id": "sbre23",
-   "t": "full",
-   "p": [
-    null
+    "906e8f46"
    ]
   },
   {
@@ -115,30 +108,11 @@
    ]
   },
   {
-   "id": "e20jvm",
-   "t": "single",
-   "p": [
-    "acf91d5f"
-   ]
-  },
-  {
    "id": "wmojnf",
    "t": "single",
    "p": [
     "6a583bd0"
    ]
-  },
-  {
-   "id": "5ofccq",
-   "t": "full",
-   "p": [
-    "e6d7ce68"
-   ]
-  },
-  {
-   "id": "2ix3i4",
-   "t": "quote",
-   "h": "Noche de Velas"
   },
   {
    "id": "js54fd",
@@ -166,18 +140,157 @@
    ]
   },
   {
-   "id": "u632t0",
-   "t": "full",
-   "p": [
-    null
-   ]
-  },
-  {
    "id": "0sr0ww",
    "t": "full",
    "p": [
     "d574fa28"
    ]
+  },
+  {
+   "id": "qaiba8",
+   "t": "single",
+   "p": [
+    "e6d7ce68"
+   ]
+  },
+  {
+   "id": "spg3e8",
+   "t": "quote",
+   "h": "Fuego & Acatenango"
+  },
+  {
+   "id": "6wirc6",
+   "t": "single",
+   "p": [
+    "906e8f46"
+   ]
+  },
+  {
+   "id": "kig7ms",
+   "t": "single",
+   "p": [
+    "6c155089"
+   ]
+  },
+  {
+   "id": "xhc5n0",
+   "t": "photo-text",
+   "p": [
+    "1dbe9ff1"
+   ],
+   "side": "left",
+   "h": "Overtourism scare",
+   "b": "was real. But I could never have guess that it'd all be SO worth it."
+  },
+  {
+   "id": "i9xd7u",
+   "t": "row",
+   "p": [
+    "e14114d9",
+    "3c54b66d"
+   ]
+  },
+  {
+   "id": "u9lqx7",
+   "t": "quote",
+   "h": "7000 calories burnt in 24 hours. Ate 2500, tops."
+  },
+  {
+   "id": "1wrr2q",
+   "t": "single",
+   "p": [
+    "9193c104"
+   ]
+  },
+  {
+   "id": "sk8lan",
+   "t": "photo-text",
+   "p": [
+    "dc915829"
+   ],
+   "side": "right",
+   "h": "Sunrise on top of Acatenango",
+   "b": "Don't think I've ever been this cold."
+  },
+  {
+   "id": "hrc4sk",
+   "t": "single",
+   "p": [
+    "38af6bd5"
+   ]
+  },
+  {
+   "id": "6dtjv8",
+   "t": "row",
+   "p": [
+    "6c155089",
+    "1dbe9ff1"
+   ]
+  },
+  {
+   "id": "jc2bpj",
+   "t": "quote",
+   "h": "7000 calories burnt in 24 hours. Ate 2500, tops."
+  },
+  {
+   "id": "i0c5oj",
+   "t": "row",
+   "p": [
+    "e14114d9",
+    "fbe37823",
+    "0064ff21"
+   ]
+  },
+  {
+   "id": "hh36ob",
+   "t": "single",
+   "p": [
+    "9193c104"
+   ]
+  },
+  {
+   "id": "91nzzj",
+   "t": "photo-text",
+   "p": [
+    "dc915829"
+   ],
+   "side": "right",
+   "h": "Sunrise on top of Acatenango",
+   "b": "Don't think I've ever been this cold."
+  },
+  {
+   "id": "4rjrfe",
+   "t": "full",
+   "p": [
+    "38af6bd5"
+   ]
+  },
+  {
+   "id": "h4xzwx",
+   "t": "photo-text",
+   "p": [
+    "4d97e2e1"
+   ],
+   "side": "right",
+   "h": "'ACATENANGO? VAMAS A LA PLAYA'",
+   "b": "<3"
+  },
+  {
+   "id": "gzjnx7",
+   "t": "quote",
+   "h": "'ACATENANGO? VAMOS A LA PLAYA'"
+  },
+  {
+   "id": "k14p1r",
+   "t": "single",
+   "p": [
+    "4d97e2e1"
+   ]
+  },
+  {
+   "id": "omfbp4",
+   "t": "quote",
+   "h": "Legs = empty. Heart = full"
   }
  ],
  "desktop": [
@@ -191,8 +304,13 @@
   "kzb5fv",
   "y2nn21",
   "bna891",
-  "sbre23",
-  "u632t0"
+  "6dtjv8",
+  "i0c5oj",
+  "jc2bpj",
+  "hh36ob",
+  "91nzzj",
+  "4rjrfe",
+  "h4xzwx"
  ],
  "phone": [
   "jjnqh4",
@@ -201,12 +319,22 @@
   "w3bgmk",
   "sxgm9w",
   "3zu8v6",
-  "e20jvm",
   "iglan9",
   "wmojnf",
   "qpvjkb",
-  "5ofccq",
-  "2ix3i4"
+  "qaiba8",
+  "spg3e8",
+  "6wirc6",
+  "kig7ms",
+  "xhc5n0",
+  "i9xd7u",
+  "u9lqx7",
+  "1wrr2q",
+  "sk8lan",
+  "hrc4sk",
+  "gzjnx7",
+  "k14p1r",
+  "omfbp4"
  ],
  "captions": {}
 }
