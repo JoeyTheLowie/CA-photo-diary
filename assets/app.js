@@ -54,6 +54,7 @@ function render(trip, diary, EDIT) {
   const setText = (sel, v) => { const el = document.querySelector(sel); if (el && v) el.textContent = v; };
   setText('.topbar b', X.title || trip.title); setText('.intro h1', X.headline); setText('.intro p', X.intro); setText('.foot span', X.footer);
   if (X.title || trip.title) document.title = X.title || trip.title;
+  document.documentElement.classList.add('txt');
   dispatchEvent(new Event('resize'));   /* the hero scene measures the intro */
 
   /* ---------- top bar ---------- */
@@ -235,7 +236,7 @@ function render(trip, diary, EDIT) {
   const jump = $('jumpNew');
   if (jump) {
     const secs = host.querySelectorAll('.stop');
-    jump.hidden = secs.length < 2;
+    jump.hidden = secs.length < 1;
     jump.onclick = e => { e.preventDefault(); const l = host.querySelectorAll('.stop'); if (l.length) l[l.length - 1].scrollIntoView({behavior: reduce() ? 'auto' : 'smooth'}); };
   }
   const layoutAll = force => { PAGES.forEach(pg => layoutPage(pg, force)); if (EDIT && window.__decorate) window.__decorate(); };
