@@ -927,10 +927,10 @@
   "xela": {
    "blocks": [
     {
-     "id": "wqpt8f",
-     "t": "single",
+     "id": "41rsdx",
+     "t": "tall",
      "p": [
-      "e85baf60"
+      "6b11b1cd"
      ]
     },
     {
@@ -938,6 +938,13 @@
      "t": "text",
      "h": "Another day, another volcano",
      "b": "3772m. Compleet contrastprogramma met Acatenango. Slechts 20 mensen gezien die hele dag. "
+    },
+    {
+     "id": "p7ad8f",
+     "t": "single",
+     "p": [
+      "e85baf60"
+     ]
     },
     {
      "id": "vtsz7z",
