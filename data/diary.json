@@ -461,6 +461,26 @@
    "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASoUAB4APt1gqU4opaOiMBgIARAbiWoAnTLrmCvMwDiI1K1h6feqLgf1X7NABbNSgAD+30idc/ajBymwm4fJwuQcUXbZEfHvnLM8BdAe4TT1c6rPtODneBG2hfhsghHF98hskvT3e/FGBArMT4+L5a87n9glc2J+FPczpabkeLSv77S8CW2/fU9Vq25XG+Ormo26hqyl51CqDs8DjA5AAA=="
   },
   {
+   "id": "20251204-0405-6bff68c0",
+   "hash": "6bff68c0",
+   "date": "2025-12-04",
+   "time": "04:05",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "37 mm · f/7.1 · 1/400 s · ISO 100",
+   "batch": "mxc35z1f",
+   "seq": 0,
+   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoUAA0APt1apkyopSOiMAgBEBuJZACdMoR3ACP8qMmqxoF1AAD6JOYGG9XLn2IgCf3t6MawP8g71qzIIVo/3B7nDp0FT9lRv7vX4aV5OPPkO02VFxWOMqMgznQAAA=="
+  },
+  {
    "id": "20251204-0405-e85baf60",
    "hash": "e85baf60",
    "date": "2025-12-04",
@@ -927,10 +947,11 @@
   "xela": {
    "blocks": [
     {
-     "id": "41rsdx",
-     "t": "tall",
+     "id": "1ubq7x",
+     "t": "row",
      "p": [
-      "6b11b1cd"
+      "6b11b1cd",
+      "6bff68c0"
      ]
     },
     {
@@ -938,13 +959,6 @@
      "t": "text",
      "h": "Another day, another volcano",
      "b": "3772m. Complete and utter contrast to Acatenango. Only saw like 20 people throughout the entire day."
-    },
-    {
-     "id": "p7ad8f",
-     "t": "single",
-     "p": [
-      "e85baf60"
-     ]
     },
     {
      "id": "vtsz7z",
