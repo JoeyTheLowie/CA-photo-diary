@@ -559,6 +559,27 @@
    "batch": "mx9fnlxh",
    "seq": 10,
    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASoUAA0APt1apkyopSOiMAgBEBuJbACdMoH0Abn+A8gcYVbK6+NYgAD+7U6qYf1spbFS3CzqbTFfBD6+KJ//hZswycxvprlzpg0+Xlptg0wp2y0LK29JBBnwkTapvSytWK3u4kwAAAA="
+  },
+  {
+   "id": "20261206-0844-6b11b1cd",
+   "hash": "6b11b1cd",
+   "date": "2026-12-06",
+   "time": "08:44",
+   "stop": "xela",
+   "stopFixed": true,
+   "w": 1080,
+   "h": 1920,
+   "sizes": [
+    640,
+    1080
+   ],
+   "caption": "Santa María erupting",
+   "size": "normal",
+   "exif": "",
+   "video": true,
+   "sound": true,
+   "dur": 9.6,
+   "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADQBgCdASoUACQAPt1cpE0opSMiMBVdURAbiWIAnTKEiWA5bMnt5rVAtamG8E4/1oOyLJI9iAqNq1fYAuNuC0AA/u/Akirg0c+z3SusctLZiBb8zrpix2E956nDfbaoUzTq27jjjb2KJTVXTUzjJCWRQgG3GjCAjW3elAyJwOHJDcF7KjwmyVwnSmhI/VK9T7iIFhx9aFGZnKuTXe2PTHNWT9dVJEAwlfyrQAAA"
   }
  ],
  "notes": [],
