@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 const send = m => parent.postMessage({edit: m}, location.origin);
-const NAMES = {full: 'Full width', single: 'Single photo', row: 'Side by side', 'photo-text': 'Photos and text', mosaic: 'Mosaic', quote: 'Quote', text: 'Text'};
+const NAMES = {full: 'Full width', single: 'Single photo', tall: 'Tall, uncropped', row: 'Side by side', 'photo-text': 'Photos and text', mosaic: 'Mosaic', quote: 'Quote', text: 'Text'};
 const MAXP = {row: 4, 'photo-text': 3};
 const MINP = {row: 2, 'photo-text': 1};
 

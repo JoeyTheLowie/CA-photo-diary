@@ -170,6 +170,12 @@ function render(trip, diary, EDIT) {
     } else if (b.t === 'single') {
       if (!spots[0]) return null;
       add(row([spots[0]], Math.min(Wc / ar(spots[0].p), maxH)));
+    } else if (b.t === 'tall') {   /* uncropped, for 9:16 clips and portraits: full width on phones, centred at screen height on wide screens */
+      if (!spots[0]) return null;
+      const f = spots[0].el, a = EDIT && !byHash.get((b.p || [])[0]) ? 9 / 16 : ar(spots[0].p);
+      const w = phone ? Wc : Math.min(Wc, Math.max(320, Math.min(innerHeight * .9, 960)) * a);
+      const r = document.createElement('div'); r.className = 'jrow tall'; r.style.height = Math.round(w / a) + 'px'; r.style.width = Math.round(w) + 'px'; r.style.margin = '0 auto';
+      f.classList.remove('fit', 'header'); f.style.flex = '1 1 0'; sizes(f, w); r.appendChild(f); add(r);
     } else if (b.t === 'row') {
       if (!spots.length) return null;
       sideBySide(spots);

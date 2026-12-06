@@ -145,7 +145,7 @@ if (trash.length) {
 }
 
 // Layouts: layouts/<stop-id>.json is one location's page, built on the post page.
-// {"blocks": [{"id", "t": "full|single|row|photo-text|mosaic|quote|text", "p": [hash or null...], "side": "left|right", "h", "b"}],
+// {"blocks": [{"id", "t": "full|single|tall|row|photo-text|mosaic|quote|text", "p": [hash or null...], "side": "left|right", "h", "b"}],
 //  "desktop": [block ids] (optional, wide screens), "phone": [block ids] (optional, phones; with both set the two views are separate layouts), "captions": {hash: text}}
 // Only photos placed in a block are shown on the site; the rest wait in the tray.
 diary.notes = [];

@@ -202,6 +202,7 @@ const uid=()=>Math.random().toString(36).slice(2,8);
 const TEMPLATES={
   full:{label:'Full width',b:{t:'full',p:[null]},ico:'<s></s>'},
   single:{label:'Single photo',b:{t:'single',p:[null]},ico:'<s></s>',sm:1},
+  tall:{label:'Tall 9:16, uncropped',b:{t:'tall',p:[null]},ico:'<s style="flex:0 0 17px"></s>',sm:1},
   row2:{label:'2 side by side',b:{t:'row',p:[null,null]},ico:'<s></s><s></s>'},
   row3:{label:'3 side by side',b:{t:'row',p:[null,null,null]},ico:'<s></s><s></s><s></s>'},
   mosaic:{label:'Mosaic',b:{t:'mosaic',p:[null,null,null],side:'left'},ico:'<s style="flex:1.6"></s><i><s></s><s></s></i>'},
