@@ -1,14 +1,6 @@
 {
  "blocks": [
   {
-   "id": "1ubq7x",
-   "t": "row",
-   "p": [
-    "6b11b1cd",
-    "6bff68c0"
-   ]
-  },
-  {
    "id": "x21txj",
    "t": "text",
    "h": "Another day, another volcano",
@@ -19,7 +11,52 @@
    "t": "text",
    "h": "",
    "b": ""
+  },
+  {
+   "id": "7v1ptv",
+   "t": "row",
+   "p": [
+    "6b11b1cd",
+    "6bff68c0"
+   ]
+  },
+  {
+   "id": "zaf52w",
+   "t": "text",
+   "h": "Another day, another volcano",
+   "b": "3772m. Complete and utter contrast to Acatenango. Only saw like 20 people throughout the entire day."
+  },
+  {
+   "id": "c674f0",
+   "t": "text",
+   "h": "",
+   "b": ""
+  },
+  {
+   "id": "fj74tw",
+   "t": "tall",
+   "p": [
+    "6b11b1cd"
+   ]
+  },
+  {
+   "id": "0k1xsm",
+   "t": "single",
+   "p": [
+    "6bff68c0"
+   ]
   }
+ ],
+ "desktop": [
+  "7v1ptv",
+  "zaf52w",
+  "c674f0"
+ ],
+ "phone": [
+  "fj74tw",
+  "x21txj",
+  "0k1xsm",
+  "vtsz7z"
  ],
  "captions": {}
 }
