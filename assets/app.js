@@ -71,6 +71,13 @@ function render(trip, diary, EDIT) {
   const withPhotos = (EDIT ? STOPS.filter(s => s.id === EDIT.stop) : STOPS.filter(s => hasContent(layouts[s.id])));
   const shown = new Set(withPhotos.flatMap(s => layouts[s.id] ? layouts[s.id].blocks.flatMap(b => b.p || []) : []).filter(h => h && byHash.has(h)));
 
+  /* clips play only while visible */
+  const VIDS = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !reduce()) { v.preload = 'auto'; v.play().catch(() => {}); } else if (!v.paused) v.pause();
+  }), {rootMargin: '120px 0px'});
+  const SPK = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'];
   function figure(p, s, caption) {
     const base = 'img/' + p.id;
     const f = document.createElement('figure');
@@ -83,6 +90,25 @@ function render(trip, diary, EDIT) {
       LB.set(p.id, {p, title: caption || s.name, caption, where: s.name, when: p.src ? '' : `${fmtShort(D(p.date))}${p.time ? ', ' + p.time : ''}`, exif: p.exif});
       f.addEventListener('click', () => openLb(f));
       f.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openLb(f); } });
+    }
+    if (p.video && !p.src) {   /* a clip: poster image first, then a silent loop while it is on screen; the speaker button turns sound on */
+      f.classList.add('vid');
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.src = base + '.mp4';
+      v.addEventListener('playing', () => v.classList.add('in'));
+      f.appendChild(v); VIDS.observe(v);
+      if (p.sound && !EDIT) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'snd'; b.setAttribute('aria-label', 'Sound on'); b.innerHTML = SPK[0];
+        b.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const on = v.muted;
+          document.querySelectorAll('.ph.vid video').forEach(o => { if (o !== v) { o.muted = true; const ob = o.parentNode.querySelector('.snd'); if (ob) { ob.innerHTML = SPK[0]; ob.setAttribute('aria-label', 'Sound on'); } } });
+          v.muted = !on; if (on) { v.currentTime = 0; v.play().catch(() => {}); }
+          b.innerHTML = SPK[on ? 1 : 0]; b.setAttribute('aria-label', on ? 'Sound off' : 'Sound on');
+        });
+        f.appendChild(b);
+      }
     }
     const im = f.querySelector('img');
     if (im.complete && im.naturalWidth) im.classList.add('in'); else im.addEventListener('load', () => im.classList.add('in'), {once: true});
@@ -377,12 +403,16 @@ function render(trip, diary, EDIT) {
     at = (i + ALL.length) % ALL.length; const a = LB.get(ALL[at]), base = 'img/' + a.p.id;
     lbSrc.srcset = a.p.sizes.map(w => `${base}-${w}.avif ${w}w`).join(', ');
     lbImg.src = base + '.jpg'; lbImg.alt = a.caption || '';
+    const lv = $('lbVid');
+    document.querySelectorAll('.ph.vid video').forEach(o => { o.muted = true; const ob = o.parentNode.querySelector('.snd'); if (ob) ob.innerHTML = SPK[0]; });
+    if (a.p.video) { lv.hidden = false; lbImg.hidden = true; lv.poster = base + '.jpg'; lv.src = base + '.mp4'; lv.muted = false; lv.play().catch(() => { lv.muted = true; lv.play().catch(() => {}); }); }
+    else { lv.pause(); lv.removeAttribute('src'); lv.load(); lv.hidden = true; lbImg.hidden = false; }
     $('lbTitle').textContent = a.title;
     $('lbMeta').textContent = [a.caption ? a.where : '', a.when, a.exif].filter(Boolean).join(' · ');
     $('lbCount').textContent = `${at + 1} of ${ALL.length}`;
   }
   openLb = f => { ALL = [...host.querySelectorAll('.ph[data-pid]')].map(x => x.dataset.pid).filter(id => LB.has(id)); lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = 'hidden'; showLb(Math.max(0, ALL.indexOf(f.dataset.pid))); $('lbClose').focus(); };
-  function closeLb() { lb.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
+  function closeLb() { const lv = $('lbVid'); lv.pause(); lv.removeAttribute('src'); lv.load(); lb.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
   $('lbClose').onclick = closeLb;
   $('lbPrev').onclick = () => showLb(at - 1);
   $('lbNext').onclick = () => showLb(at + 1);

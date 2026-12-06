@@ -65,6 +65,7 @@ body.dropping .pick{border-color:var(--ember);background:rgba(232,98,58,.08)}
 .tray .t{position:relative;aspect-ratio:1;border-radius:8px;background:var(--ash-2) center/cover no-repeat;cursor:grab;border:0;padding:0}
 .tray .t:hover{outline:2px solid var(--grey-2)}
 .tray .t.new::before{content:"new";position:absolute;left:4px;top:4px;font:600 10px/1 var(--f-text);background:var(--ember);color:#1a0d07;padding:3px 5px;border-radius:4px}
+.tray .t.vid::after{content:"▶";position:absolute;left:5px;bottom:5px;font:600 10px/1 var(--f-text);color:#fff;background:rgba(0,0,0,.6);padding:4px 5px;border-radius:4px}
 .tray .t.wait{opacity:.5;cursor:default}
 .tray .t .x{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font:500 13px/1 var(--f-text);cursor:pointer;display:none}
 .tray .t:hover .x{display:block}
@@ -130,7 +131,7 @@ details[open] summary{margin-bottom:2px}
 
     <section>
       <h2>Photos <span id="trayCount"></span></h2>
-      <input id="files" type="file" accept="image/*" multiple hidden>
+      <input id="files" type="file" accept="image/*,video/*" multiple hidden>
       <button class="btn pick" id="pickBtn" type="button">Import photos<span>or drop them here</span></button>
       <div class="tray" id="tray"></div>
       <p class="hint" id="trayHint">Drag a photo onto a spot. Or click a spot in the preview, then click photos here to fill it. Photos you don't place stay off the site.</p>
@@ -218,7 +219,7 @@ const fmtD=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',mon
 function allPhotos(){
   const out=new Map();
   for(const p of diary.photos||[])if(!trashed.has(p.hash))out.set(p.hash,{...p,thumb:`../img/${p.id}-${p.sizes[0]}.avif`});
-  for(const it of imports)if(it.hash&&!trashed.has(it.hash)&&!out.has(it.hash))out.set(it.hash,{id:'new-'+it.hash,hash:it.hash,src:it.thumb,thumb:it.thumb,w:it.w,h:it.h,isNew:!it.up});
+  for(const it of imports)if(it.hash&&!trashed.has(it.hash)&&!out.has(it.hash))out.set(it.hash,{id:'new-'+it.hash,hash:it.hash,src:it.thumb,thumb:it.thumb,w:it.w,h:it.h,isNew:!it.up,video:!!it.video});
   return out;
 }
 const blocksOf=id=>S[id]?S[id].blocks:(diary.layouts&&diary.layouts[id]?diary.layouts[id].blocks:[]);
@@ -325,7 +326,7 @@ let sure=null;
 function drawSide(){
   const T=trayList(),tray=$('tray');
   $('trayCount').textContent=T.length?`${T.length} waiting`:'';
-  tray.innerHTML=T.map(p=>`<button type="button" class="t${p.isNew?' new':''}" draggable="true" data-h="${p.hash}" style="background-image:url('${p.thumb}')${p.lqip?`, url(${p.lqip})`:''}" title="${p.isNew?'Not posted yet':''}"><span class="x${sure===p.hash?' sure':''}" data-x="${p.hash}" title="Delete this photo">${sure===p.hash?'Delete?':'×'}</span></button>`).join('');
+  tray.innerHTML=T.map(p=>`<button type="button" class="t${p.isNew?' new':''}${p.video?' vid':''}" draggable="true" data-h="${p.hash}" style="background-image:url('${p.thumb}')${p.lqip?`, url(${p.lqip})`:''}" title="${p.isNew?'Not posted yet':''}"><span class="x${sure===p.hash?' sure':''}" data-x="${p.hash}" title="Delete this photo">${sure===p.hash?'Delete?':'×'}</span></button>`).join('');
   $('trayHint').textContent=sel?'Click photos to fill the selected spot (it moves on to the next empty spot), or drag them onto any spot.':'Drag a photo onto a spot, or between blocks to give it a block of its own. Or click a spot in the preview, then click photos here. Photos you don\'t place stay off the site.';
   /* selected photo */
   const b=sel&&blk(sel.id),h=b&&b.p&&b.p[sel.j],p=h&&allPhotos().get(h);
@@ -363,12 +364,27 @@ function shrink(im){
 }
 $('pickBtn').onclick=()=>$('files').click();
 $('files').onchange=e=>{const f=[...e.target.files];e.target.value='';addFiles(f)};
+/* a video clip: grab a frame as its tray picture; the file itself is uploaded as it is and converted on GitHub */
+function videoPoster(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+  v.onloadeddata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/2)};
+  v.onseeked=()=>{const k=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res({poster:b,w:v.videoWidth,h:v.videoHeight}),'image/jpeg',.85)};
+  v.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('video could not be opened'))};v.src=u})}
+const VIDMAX=70*1024*1024;   /* uploads go base64-encoded, and GitHub takes about 100 MB per request */
 async function addFiles(files){
-  files=files.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|tiff?)$/i.test(f.name));
+  files=files.filter(f=>/^(image|video)\//.test(f.type)||/\.(jpe?g|png|webp|tiff?|mp4|mov|m4v|webm)$/i.test(f.name));
   let n=0,bad=0;
   for(const file of files){
     setStatus(`Importing ${++n} of ${files.length}…`);
     try{
+      if(/^video\//.test(file.type)||/\.(mp4|mov|m4v|webm)$/i.test(file.name)){
+        if(file.size>VIDMAX){setStatus(`${file.name} is ${Math.round(file.size/1048576)} MB. Up to 70 MB works: export it shorter or smaller (it gets compressed for the site anyway).`,'err');bad++;continue}
+        const {poster,w,h}=await videoPoster(file);
+        const head=await file.slice(0,4*1048576).arrayBuffer();
+        const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-1',head))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,8);
+        const ext=(file.name.match(/\.(mp4|mov|m4v|webm)$/i)||[,'mp4'])[1].toLowerCase();
+        if(!imports.some(i=>i.hash===hash))imports.push({hash,blob:file,ext,video:true,thumb:URL.createObjectURL(poster),w,h,taken:localISO(new Date(file.lastModified||Date.now())),exif:'',up:false});
+        drawSide();continue;
+      }
       const [x,{im,u}]=await Promise.all([readExif(file),loadImg(file)]);
       const blob=await shrink(im);URL.revokeObjectURL(u);
       const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-1',await blob.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,8);
@@ -376,7 +392,8 @@ async function addFiles(files){
       drawSide();
     }catch{bad++}
   }
-  setStatus(bad?`${bad} photo${bad>1?'s':''} could not be opened (HEIC? export as JPEG).`:`${files.length} photo${files.length>1?'s':''} imported. Place them, then Post.`,bad?'err':'ok');
+  if(bad&&files.length===1&&/^video/.test(files[0].type))return changed();
+  setStatus(bad?`${bad} file${bad>1?'s':''} could not be opened (HEIC? export as JPEG).`:`${files.length} photo${files.length>1?'s':''} imported. Place them, then Post.`,bad?'err':'ok');
   changed();
 }
 let dragDepth=0;
@@ -419,11 +436,11 @@ $('post').onclick=async()=>{
   try{
     const tree=[],batch=Date.now().toString(36),fresh=imports.filter(i=>!i.up);
     for(const [n,it] of fresh.entries()){
-      setStatus(`Uploading photo ${n+1} of ${fresh.length}…`);
+      setStatus(`Uploading ${it.video?'video':'photo'} ${n+1} of ${fresh.length}…`);
       const name=`inbox/${it.taken.replace(/[-:T]/g,'').slice(0,12)}-${it.hash}`;
       const {sha}=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:b64(await it.blob.arrayBuffer()),encoding:'base64'})});
-      tree.push({path:name+'.jpg',mode:'100644',type:'blob',sha});
-      tree.push({path:name+'.json',mode:'100644',type:'blob',content:JSON.stringify({caption:'',size:'normal',taken:it.taken,exif:it.exif,batch,seq:n})+'\n'});
+      tree.push({path:name+'.'+(it.video?it.ext:'jpg'),mode:'100644',type:'blob',sha});
+      tree.push({path:name+'.json',mode:'100644',type:'blob',content:JSON.stringify({caption:'',size:'normal',taken:it.taken,exif:it.exif,batch,seq:n,...(it.video?{stop}:{})})+'\n'});
     }
     const d=dirtyStops();
     for(const id of d){const s=S[id];

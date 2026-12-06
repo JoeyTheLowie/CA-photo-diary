@@ -5,6 +5,7 @@
 //   inbox/<stop-id>/<anything>.jpg  a subfolder named after a stop forces that stop
 //   layouts/<stop-id>.json          a location's page, made on the post page (compiled into diary.layouts)
 //   trash/<hash>                    remove that photo
+//   inbox/<anything>.mp4|mov|m4v|webm  a video clip: becomes img/<id>.mp4 (H.264, up to 1080 px on the short side, with sound) plus a poster image like any photo
 //
 // For every photo: rotate upright, strip all metadata (GPS included), write AVIF at 640/1280/2048 px wide,
 // a 2048 px JPEG fallback and a tiny blurred placeholder, then remove it from inbox/.
@@ -16,12 +17,15 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
 import exifr from 'exifr';
+import {execFileSync} from 'node:child_process';
+import os from 'node:os';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const INBOX = path.join(ROOT, 'inbox'), NOTES = path.join(ROOT, 'notes'), IMG = path.join(ROOT, 'img');
 const DIARY = path.join(ROOT, 'data', 'diary.json');
 const WIDTHS = [640, 1280, 2048];
 const IMAGE = /\.(jpe?g|png|webp|tiff?)$/i;
+const VIDEO = /\.(mp4|mov|m4v|webm)$/i;
 
 const trip = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'trip.json'), 'utf8'));
 const stopIds = new Set(trip.stops.map(s => s.id));
@@ -56,7 +60,7 @@ async function walk(dir) {
   return out;
 }
 
-const files = (await walk(INBOX)).filter(f => IMAGE.test(f));
+const files = (await walk(INBOX)).filter(f => IMAGE.test(f) || VIDEO.test(f));
 const skipped = (await walk(INBOX)).filter(f => /\.(heic|heif|arw|dng)$/i.test(f));
 for (const f of skipped) console.warn(`! ${path.relative(ROOT, f)}: this format can't be processed. Export it as JPEG and upload again.`);
 await fs.mkdir(IMG, {recursive: true});
@@ -73,8 +77,21 @@ for (const file of files) {
   const done = async () => { await fs.rm(file, {force: true}); await fs.rm(sidecarPath, {force: true}); };
   if (known.has(hash)) { console.log(`= ${rel}: already in the diary`); await done(); continue; }
 
+  let vid = null;   /* a video: encode it for the web, then treat its first good frame as the photo */
+  if (VIDEO.test(file)) {
+    try {
+      const tmp = path.join(os.tmpdir(), `v-${hash}`), poster = tmp + '.png';
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', file, '-t', '60', '-map', '0:v:0', '-map', '0:a:0?', '-vf', "scale='if(gt(iw,ih),-2,min(1080,iw))':'if(gt(iw,ih),min(1080,ih),-2)',format=yuv420p",
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-map_metadata', '-1', tmp + '.mp4']);
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', '0.5', '-i', tmp + '.mp4', '-frames:v', '1', poster]);
+      const sound = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', tmp + '.mp4']).toString().trim() !== '';
+      const dur = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', tmp + '.mp4']).toString().trim() || 0;
+      vid = {mp4: tmp + '.mp4', poster: await fs.readFile(poster), sound, dur: Math.round(dur * 10) / 10};
+      await fs.rm(poster, {force: true});
+    } catch (e) { console.warn(`! ${rel}: this video could not be converted, left in inbox/ (${e.message.split('\n')[0]})`); continue; }
+  }
   let x = null;
-  try { x = await exifr.parse(buf, {reviveValues: false, pick: ['DateTimeOriginal', 'CreateDate', 'FocalLength', 'FNumber', 'ExposureTime', 'ISO', 'ImageDescription']}); } catch {}
+  if (!vid) try { x = await exifr.parse(buf, {reviveValues: false, pick: ['DateTimeOriginal', 'CreateDate', 'FocalLength', 'FNumber', 'ExposureTime', 'ISO', 'ImageDescription']}); } catch {}
   let taken = side.taken;
   const raw = x && (x.DateTimeOriginal || x.CreateDate);
   if (!taken && typeof raw === 'string') { const m = raw.match(/^(\d{4}):(\d\d):(\d\d)[ T](\d\d):(\d\d)/); if (m) taken = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}`; }
@@ -85,7 +102,8 @@ for (const file of files) {
   const fixed = side.stop && stopIds.has(side.stop) ? side.stop : folder && stopIds.has(folder) ? folder : null;
 
   const id = `${date.replace(/-/g, '')}-${(time || '0000').replace(':', '')}-${hash}`;
-  const img = sharp(buf, {failOn: 'none'}).rotate();
+  if (vid) await fs.rename(vid.mp4, path.join(IMG, `${id}.mp4`)).catch(async () => { await fs.copyFile(vid.mp4, path.join(IMG, `${id}.mp4`)); await fs.rm(vid.mp4); });
+  const img = sharp(vid ? vid.poster : buf, {failOn: 'none'}).rotate();
   const upright = await img.clone().toBuffer({resolveWithObject: true});
   let {width: W, height: H} = upright.info;
   const scale = Math.min(1, 2048 / Math.max(W, H));
@@ -102,6 +120,7 @@ for (const file of files) {
     caption: (side.caption ?? (typeof x?.ImageDescription === 'string' ? x.ImageDescription : '')).trim(),
     size: ['big', 'header'].includes(side.size) ? side.size : side.hero ? 'big' : 'normal',
     exif: side.exif || exifLine(x),
+    ...(vid ? {video: true, sound: vid.sound, dur: vid.dur} : {}),
     ...(side.batch ? {batch: String(side.batch), seq: +side.seq || 0} : {}),
     lqip
   });
@@ -147,7 +166,7 @@ const keep = new Set(diary.photos.map(p => p.id));
 let removed = 0;
 for (const f of await fs.readdir(IMG)) {
   if (f.startsWith('.')) continue;
-  const id = f.replace(/-\d+\.avif$/, '').replace(/\.jpg$/, '');   /* careful: a hash can be all digits */
+  const id = f.replace(/-\d+\.avif$/, '').replace(/\.(jpg|mp4)$/, '');   /* careful: a hash can be all digits */
   if (!keep.has(id)) { await fs.rm(path.join(IMG, f)); removed++; }
 }
 

@@ -94,6 +94,11 @@ html:not(.txt) :is(.topbar b,.intro h1,.intro p,.foot span){opacity:0}
 .ph picture{display:contents}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 .ph img.in{opacity:1}
+.ph.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;z-index:1}
+.ph.vid video.in{opacity:1}
+.ph .snd{position:absolute;right:10px;bottom:10px;z-index:2;width:34px;height:34px;padding:7px;border:0;border-radius:50%;background:rgba(10,9,8,.55);color:#EDE8E0;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ph .snd svg{display:block;width:100%;height:100%}
+.ph .snd:hover{background:rgba(10,9,8,.8)}
 .ph:focus-visible{outline:2px solid var(--pumice);outline-offset:2px}
 .full{grid-column:1/-1;aspect-ratio:16/8}
 .big{grid-column:span 8;grid-row:span 2}
@@ -150,7 +155,8 @@ html:not(.txt) :is(.topbar b,.intro h1,.intro p,.foot span){opacity:0}
 .lb-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--grey)}
 .lb-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
 .lb-stage picture{display:contents}
-.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lb-stage img,.lb-stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lb-stage [hidden]{display:none}
 .lb-cap{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:12px;text-align:center}
 .lb-cap b{font-weight:500;font-size:15px}
 .lb-cap span{font-size:13px;color:var(--grey)}
@@ -227,7 +233,7 @@ html.preview .ph{cursor:default}
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top"><span id="lbCount"></span><button class="btn" id="lbClose" type="button" aria-label="Close">✕</button></div>
   <div class="lb-stage">
-    <picture><source id="lbSrc" type="image/avif" sizes="100vw"><img id="lbImg" alt=""></picture>
+    <picture><source id="lbSrc" type="image/avif" sizes="100vw"><img id="lbImg" alt=""></picture><video id="lbVid" controls playsinline loop hidden></video>
     <button class="btn nav prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
     <button class="btn nav next" id="lbNext" type="button" aria-label="Next photo">›</button>
   </div>
