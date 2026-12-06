@@ -461,6 +461,26 @@
    "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASoUAB4APt1gqU4opaOiMBgIARAbiWoAnTLrmCvMwDiI1K1h6feqLgf1X7NABbNSgAD+30idc/ajBymwm4fJwuQcUXbZEfHvnLM8BdAe4TT1c6rPtODneBG2hfhsghHF98hskvT3e/FGBArMT4+L5a87n9glc2J+FPczpabkeLSv77S8CW2/fU9Vq25XG+Ormo26hqyl51CqDs8DjA5AAA=="
   },
   {
+   "id": "20251204-0405-e85baf60",
+   "hash": "e85baf60",
+   "date": "2025-12-04",
+   "time": "04:05",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "37 mm · f/7.1 · 1/400 s · ISO 100",
+   "batch": "mxbz4759",
+   "seq": 0,
+   "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoUAA0APt1cpkyopSOiMAgBEBuJQBOmUABTtqZFb/yGuADJ4XFRUv3M/4CRFGDkUHDflKlY66oPYHBlmkkAMEXb+xBfxYKdFuwrlrSD1uN6AAAA"
+  },
+  {
    "id": "20261130-1454-09b9a831",
    "hash": "09b9a831",
    "date": "2026-11-30",
@@ -880,6 +900,30 @@
     "gzjnx7",
     "k14p1r",
     "omfbp4"
+   ],
+   "captions": {}
+  },
+  "xela": {
+   "blocks": [
+    {
+     "id": "wqpt8f",
+     "t": "single",
+     "p": [
+      "e85baf60"
+     ]
+    },
+    {
+     "id": "x21txj",
+     "t": "text",
+     "h": "Another day, another volcano",
+     "b": "3772m. Compleet contrastprogramma met Acatenango. Slechts 20 mensen gezien die hele dag. "
+    },
+    {
+     "id": "vtsz7z",
+     "t": "text",
+     "h": "",
+     "b": ""
+    }
    ],
    "captions": {}
   }
