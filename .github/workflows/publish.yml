@@ -17,6 +17,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -32,8 +33,12 @@ jobs:
 
       - run: npm ci
 
+      # only when a video is waiting, and never for long: a slow package server once held up a photo post for ages
       - name: Make sure ffmpeg is there (for video clips)
-        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        if: hashFiles('inbox/**/*.mp4', 'inbox/**/*.mov', 'inbox/**/*.MP4', 'inbox/**/*.MOV', 'inbox/**/*.m4v', 'inbox/**/*.webm') != ''
+        timeout-minutes: 5
+        continue-on-error: true
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
 
       - name: Process new photos and notes
         run: node scripts/process.mjs
