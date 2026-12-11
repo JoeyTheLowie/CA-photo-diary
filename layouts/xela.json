@@ -21,12 +21,6 @@
    "b": "3772m. Complete and utter contrast to Acatenango. Only saw like 20 people throughout the entire day."
   },
   {
-   "id": "c674f0",
-   "t": "text",
-   "h": "",
-   "b": ""
-  },
-  {
    "id": "fj74tw",
    "t": "tall",
    "p": [
@@ -74,7 +68,7 @@
   {
    "id": "uxl01r",
    "t": "text",
-   "h": "'I don't know man. Xela has always been skipped'.",
+   "h": "'I don't know man. Xela has always been skipped.'",
    "b": "If you're ever in Guatemala, don't skip Xela."
   },
   {
@@ -130,12 +124,84 @@
    "p": [
     "68a91239"
    ]
+  },
+  {
+   "id": "3hzt7e",
+   "t": "row",
+   "p": [
+    "452cd2e6",
+    "e558d4dc",
+    "4e74c60e"
+   ]
+  },
+  {
+   "id": "4eo18g",
+   "t": "quote",
+   "h": "(Not so) little Xela stole my heart"
+  },
+  {
+   "id": "uwafxk",
+   "t": "photo-text",
+   "p": [
+    "fe708068"
+   ],
+   "side": "left",
+   "h": "'Antigua is an open air museum'",
+   "b": "'Xela is the real deal', my hostel host told me."
+  },
+  {
+   "id": "f12sbj",
+   "t": "full",
+   "p": [
+    "21ced99e"
+   ]
+  },
+  {
+   "id": "iccebk",
+   "t": "row",
+   "p": [
+    "5946ffc9",
+    "68a91239"
+   ]
+  },
+  {
+   "id": "11yw7x",
+   "t": "photo-text",
+   "p": [
+    "6da2d002"
+   ],
+   "side": "left",
+   "h": "Xelajú vs Guastatoya. 1st Guatemalan div.",
+   "b": ""
+  },
+  {
+   "id": "4q3q6p",
+   "t": "row",
+   "p": [
+    "71a53735",
+    "3429897f",
+    "bfb22e50"
+   ]
+  },
+  {
+   "id": "yecfod",
+   "t": "full",
+   "p": [
+    "1b7d42e8"
+   ]
   }
  ],
  "desktop": [
   "7v1ptv",
   "zaf52w",
-  "c674f0"
+  "3hzt7e",
+  "4eo18g",
+  "uwafxk",
+  "f12sbj",
+  "iccebk",
+  "11yw7x",
+  "4q3q6p",
+  "yecfod"
  ],
  "phone": [
   "fj74tw",
