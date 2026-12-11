@@ -101,6 +101,7 @@ details[open] summary{margin-bottom:2px}
     <span class="brand">Editor</span>
     <select id="stop" aria-label="Location"></select>
     <div class="seg" id="view" role="radiogroup" aria-label="Preview size"><button type="button" data-v="desktop">Desktop</button><button type="button" data-v="phone">Phone</button></div>
+    <button class="btn" id="copyLink" type="button" title="Copy a link that opens the site at this place">Copy link</button>
     <label class="tog" id="devWrap" title="Give wide screens their own order of blocks"><input type="checkbox" id="deviate"> Deviate on desktop</label>
     <span class="grow"></span>
     <span class="status" id="status"></span>
@@ -421,6 +422,7 @@ async function openStop(id){
   sizeStage();render();updatePost();
 }
 $('stop').onchange=()=>openStop($('stop').value);
+$('copyLink').onclick=async()=>{const u=`https://joeonthego.nl/#${stop}`;try{await navigator.clipboard.writeText(u);setStatus(`Copied ${u}. It opens the site right at this place.`,'ok')}catch{setStatus(`Link to this place: ${u}`,'ok')}};
 
 /* ---------- post: new photos, changed locations and deleted photos in one commit ---------- */
 const dirtyStops=()=>Object.entries(S).filter(([,s])=>!s.loading&&json(s)!==s.saved).map(([id])=>id);

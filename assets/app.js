@@ -277,6 +277,20 @@ function render(trip, diary, EDIT) {
   document.fonts && document.fonts.ready.then(() => layoutAll(true));
   if (PREVIEW) return;
 
+  /* ---------- share links: joeonthego.nl/#xela opens at that place, #latest at the newest one ----------
+     the sections only exist after the data loads, so the browser can't jump there by itself */
+  const target = () => { const h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if (!h) return null;
+    const l = host.querySelectorAll('.stop'); if (h === 'latest' || h === 'new' || h === 'now') return l[l.length - 1] || null;
+    return [...l].find(s => s.id === h || STOPS.find(x => x.id === s.id && x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').startsWith(h))) || null; };
+  const goHash = smooth => { const t = target(); if (t) t.scrollIntoView({behavior: smooth && !reduce() ? 'smooth' : 'instant', block: 'start'}); return !!t; };
+  if (location.hash && goHash(false)) {
+    /* photos and fonts settle the heights a moment later: keep the place in view until then, unless the visitor scrolls */
+    let held = true; const stop = () => { held = false; }; ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, stop, {once: true, passive: true}));
+    [150, 500, 1200].forEach(ms => setTimeout(() => held && goHash(false), ms));
+    document.fonts && document.fonts.ready.then(() => requestAnimationFrame(() => held && goHash(false)));
+  }
+  addEventListener('hashchange', () => goHash(true));
+
   /* ---------- ridgeline: Amsterdam (left) to Managua (right), height = altitude ---------- */
   const ridge = $('ridge');
   const HOME = {id: 'home', name: trip.home.name, alt: 0};
