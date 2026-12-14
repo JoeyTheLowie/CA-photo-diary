@@ -221,7 +221,9 @@ function render(trip, diary, EDIT) {
     const maxH = phone ? innerHeight * .8 : Math.min(innerHeight * .85, Wc * .9);
     const ids = desk && pg.desktop ? pg.desktop : !desk && pg.phone ? pg.phone : null;   /* separate desktop and phone layouts (newer) */
     const byId = id => pg.blocks.find(b => b.id === id);
-    const order = !ids ? pg.blocks : pg.phone ? ids.map(byId).filter(Boolean) : ids.map(byId).filter(Boolean).concat(pg.blocks.filter(b => !ids.includes(b.id)));
+    /* no desktop layout of its own: build one from the phone layout (assets/autodesk.js) */
+    const auto = desk && !pg.desktop && window.autoDesktop;
+    const order = auto ? window.autoDesktop(pg.blocks, h => byHash.get(h), Wc, maxH) : !ids ? pg.blocks : pg.phone ? ids.map(byId).filter(Boolean) : ids.map(byId).filter(Boolean).concat(pg.blocks.filter(b => !ids.includes(b.id)));
     order.forEach((b, i) => { const el = blockEl(pg, b, Wc, wide, phone, maxH); if (el) { el.dataset.id = b.id || ''; el.dataset.i = i; pg.el.appendChild(el); } });
   }
 
