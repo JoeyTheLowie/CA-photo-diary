@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;500;600&display=swap">
 <script src="../assets/exifr.lite.umd.js"></script>
+<script src="../assets/autodesk.js"></script>
 <style>
 :root{--basalt:#121110;--ash:#1E1C1A;--ash-2:#282623;--ash-3:#34312d;--pumice:#EDE8E0;--grey:#9A938A;--grey-2:#6B655E;--hair:rgba(237,232,224,.12);--ember:#E8623A;
   --f-title:"Archivo","Helvetica Neue",Arial,sans-serif;--f-text:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
@@ -251,14 +252,19 @@ function sizeStage(){
   $('view').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
   const dev=!!(st()&&st().desktop);
   $('deviate').checked=dev;$('devWrap').classList.toggle('on',dev);
-  $('stageLabel').textContent=view==='phone'?'Phone, 390 px wide':`Laptop, 1280 px wide, shown at ${Math.round(s*100)}%`+(dev?' · desktop order':'');
+  $('stageLabel').textContent=view==='phone'?'Phone, 390 px wide':`Laptop, 1280 px wide, shown at ${Math.round(s*100)}%`+(dev?' · own desktop layout':' · built automatically from the phone layout');
 }
 addEventListener('resize',sizeStage);
 $('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;store.set('diary.view',view);sizeStage();if(st())drawSide()};
 $('deviate').onchange=()=>{
   const s=st();if(!s)return;
   /* deviating = two separate layouts: desktop gets its own copy of every block, so nothing done in one view touches the other */
-  if($('deviate').checked){s.phone=s.blocks.map(b=>b.id);const copies=s.blocks.map(b=>({...JSON.parse(JSON.stringify(b)),id:uid()}));s.blocks.push(...copies);s.desktop=copies.map(b=>b.id);view='desktop';store.set('diary.view',view);setStatus('Desktop is now its own layout (a copy of the phone one). Changes in one view no longer touch the other.','ok')}
+  if($('deviate').checked){
+    /* the desktop copy starts from the automatic desktop layout, so there is only fine-tuning left */
+    s.phone=s.blocks.map(b=>b.id);const ph=allPhotos();
+    const auto=window.autoDesktop?window.autoDesktop(s.blocks,h=>ph.get(h),1248,680):s.blocks;
+    const copies=auto.map(b=>({...JSON.parse(JSON.stringify(b)),id:uid()}));s.blocks.push(...copies);s.desktop=copies.map(b=>b.id);view='desktop';store.set('diary.view',view);
+    setStatus('Desktop is now its own layout, starting from the automatic version. Changes in one view no longer touch the other.','ok')}
   else{const keep=view==='desktop'?s.desktop:s.phone;s.blocks=keep.map(id=>s.blocks.find(b=>b.id===id)).filter(Boolean);s.desktop=null;s.phone=null;setStatus(`One layout again: kept the ${view==='desktop'?'desktop':'phone'} version for both.`,'ok')}
   sizeStage();render();
 };
@@ -295,6 +301,10 @@ function place(id,j,h){unplaceHash(h);const b=blk(id);if(b&&b.p&&j<b.p.length)b.
 
 function onEdit(m){
   const s=st();if(!s)return;
+  /* the automatic desktop version is made from the phone layout and can't be edited block by block */
+  const autoIds=[m.id,m.from&&m.from.id].filter(Boolean);
+  if(autoIds.some(x=>String(x).startsWith('auto-'))||(view==='desktop'&&!s.desktop&&['move','up','down','insert','insertPhoto','del','flip','more','less'].includes(m.op))){
+    setStatus('Desktop is built automatically from the phone layout. Change the phone view, or tick "Deviate on desktop" to fine-tune it.');return}
   switch(m.op){
     case 'select':sel=m.id?{id:m.id,j:m.j}:null;break;
     case 'place':
