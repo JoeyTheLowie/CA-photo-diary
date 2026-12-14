@@ -1101,6 +1101,86 @@
    "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACwBQCdASoUAB4APt1ep0yopSOiMAgBEBuJQBXHp3BcWlmRuuB/vJbZVLtAkY9ngAALXo/dcQAA/t1BNhWLwEhdGnZVz3Mrr+U9Xk/mUY3n/5MzhhTmuigq9gRWJ9OyFJdJgIF05E/4xQSj+DhP0Yhq3GJnZjOl7vzy8QN4wjheUExt2vKpwc0z1A4YUl83xoOMHiTXsdMQpY6cfW0XzguL+pY9HHYVlANtlRwrc1BjRNZQh68qY6QpjRYK5QAA"
   },
   {
+   "id": "20251210-1307-0bac9ef1",
+   "hash": "0bac9ef1",
+   "date": "2025-12-10",
+   "time": "13:07",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "24 mm · f/11 · 1.3 s · ISO 100",
+   "batch": "mxnrcc55",
+   "seq": 0,
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoUAA0APt1apkyopSOiMAgBEBuJQBOgBDsRRPu4IUcxgAD+tcJWTrCWOKEGVelJ4s2N4WREFVjGQStVQMqbqRr4j1WWe6AyuFtNrwRa1RuJ4ZXIZeNC4GuNLDaA3Hc8oXf0kjNQAAA="
+  },
+  {
+   "id": "20251210-1312-9e616854",
+   "hash": "9e616854",
+   "date": "2025-12-10",
+   "time": "13:12",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "24 mm · f/11 · 1/4 s · ISO 100",
+   "batch": "mxnrcc55",
+   "seq": 2,
+   "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoUAA0APt1apkyopSOiMAgBEBuJZwAAUo6wmb6v7bgZ/tAA/mWTqlDuGmh7fLe5nwk+dcDfv7zOn2whIzFGXafS700qgeyP6OCNBcIJprENuJKf5gegAA=="
+  },
+  {
+   "id": "20251210-1320-a2542e0a",
+   "hash": "a2542e0a",
+   "date": "2025-12-10",
+   "time": "13:20",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "24 mm · f/11 · 1.3 s · ISO 100",
+   "batch": "mxnrcc55",
+   "seq": 1,
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBACdASoUAA0APt1cpkyopSOiMAgBEBuJQBOmUFGzAT9uJtgC+DRr0WEAAP4/Deo8ToZdoHw/ZncYSlVSrqLjIwFSfUVIgYGpdzDQC+Xwj3nN+eQoiLz4YhgDxvWZQdxmXcUeLP1xiwvgAAA="
+  },
+  {
+   "id": "20251210-1331-91cbece9",
+   "hash": "91cbece9",
+   "date": "2025-12-10",
+   "time": "13:31",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "24 mm · f/13 · 5 s · ISO 100",
+   "batch": "mxnrcc55",
+   "seq": 3,
+   "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoUAA0APt1ap0yopSOiMAgBEBuJYwCdMoADfzhqOzNE8vOpAAD+rHEJvAI+hFWHypjBOgIwBLogSV6KVSaWviS9Y/fOIa8CHhA2V52FZASs80cmzRqJK6aB0T92lAAA"
+  },
+  {
    "id": "20261130-1454-09b9a831",
    "hash": "09b9a831",
    "date": "2026-11-30",
@@ -1666,13 +1746,6 @@
      ]
     },
     {
-     "id": "exnu62",
-     "t": "single",
-     "p": [
-      null
-     ]
-    },
-    {
      "id": "cm9dm6",
      "t": "photo-text",
      "p": [
@@ -1706,7 +1779,35 @@
      "id": "zjhyq5",
      "t": "text",
      "h": "'No Quetzal hike without a bit of dog drama'",
-     "b": "This one followed us all the way down and proceeded to run after our truck for a minimum of 5 minutes on his three paws. \nHearts were broken that day."
+     "b": "This one followed us all the way down and proceeded to run after our truck for a minimum of 5 minutes on his three healthy paws. \n\nHearts were broken that day."
+    },
+    {
+     "id": "oq5so8",
+     "t": "single",
+     "p": [
+      "0bac9ef1"
+     ]
+    },
+    {
+     "id": "7qnctl",
+     "t": "text",
+     "h": "Next up: 'Free cerveza' hostel",
+     "b": "One trick pony: absolutely stunning sunsets. But once you've seen one of them, you've probably seen it all."
+    },
+    {
+     "id": "0s0q0b",
+     "t": "single",
+     "p": [
+      "a2542e0a"
+     ]
+    },
+    {
+     "id": "u3eoee",
+     "t": "row",
+     "p": [
+      "91cbece9",
+      "9e616854"
+     ]
     }
    ],
    "captions": {}
