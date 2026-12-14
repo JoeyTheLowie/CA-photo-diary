@@ -661,6 +661,446 @@
    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoUAA0APt1ap0yopSOiMAgBEBuJQBOmUABOjPN3bJlQ6e7q63AA4irjBZAnAKi9DhHhElD4YwZvXyAwWZsaUzp02Qk06DQFL8vyMEGAQ0Ve03zlyV2RjxIJ0AAAAA=="
   },
   {
+   "id": "20251207-0701-932447ff",
+   "hash": "932447ff",
+   "date": "2025-12-07",
+   "time": "07:01",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "32 mm · f/2.8 · 1/1000 s · ISO 200",
+   "batch": "mxnr5d30",
+   "seq": 0,
+   "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoUAA0APt1cpkyopSOiMAgBEBuJYgCdMoADga7ruodi13uHFQAA/rdTyUNRiRHG+huvIaxrRq0Ub+96yq0f9O3e9y/dYi2E4cHPWP1oJdEz9/VrRb/qCfoPIf675kw+uADq92rjqEahVp+QAAA="
+  },
+  {
+   "id": "20251208-0814-8d668f43",
+   "hash": "8d668f43",
+   "date": "2025-12-08",
+   "time": "08:14",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "24 mm · f/2.8 · 1/1000 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 2,
+   "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoUAA0APt1cpkyopSOiMAgBEBuJQBdgBFBiIlPzvfyo4AD5YxjQKYeaPbiX3PSZ1OwM0WgY+YXJpbQVmI7I7s/C7nnfwHutkdhmEWNyxacRcmc/dJ1boK0RnEAeO5XTmKSCOXAmEzUMvoFE9wH03YFCYYAAAA=="
+  },
+  {
+   "id": "20251208-0912-61e39d27",
+   "hash": "61e39d27",
+   "date": "2025-12-08",
+   "time": "09:12",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "40 mm · f/2.8 · 1/4000 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 3,
+   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoUAA0APt1cpkyopSOiMAgBEBuJagCdMoR4GCZsWeFVMqzUB4AA/MoV9+A4wrxg/uDA8z7FnMONUvw5u6Ob7kifOBPSdyWDNP8HwOyi0BrSiH9tLwkir9ig97QAh9QLa7U5aqEDmFlcv4mY3kz/GzgrgCqlYcQA"
+  },
+  {
+   "id": "20251208-0912-eda1e682",
+   "hash": "eda1e682",
+   "date": "2025-12-08",
+   "time": "09:12",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "68 mm · f/3.2 · 1/3200 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 4,
+   "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwBQCdASoUAB4APt1iokyopiMiMBgMARAbiWMArAAQPwIP0+qA8m8TMUhbStnO3rWNs14abbQA+RKupjDzSpEKotfFJTyGGmrGzIIQ90Pt3vivrDBsgxr+Px11o2gVC+N4oZpRKXJXj4upilin4qkR4pIeZs0h+5MIzPjYzgJVffN/a6RjSMgwhSAFrNU4AAA="
+  },
+  {
+   "id": "20251208-0927-8cbed1e2",
+   "hash": "8cbed1e2",
+   "date": "2025-12-08",
+   "time": "09:27",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "36 mm · f/2.8 · 1/640 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 5,
+   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBACdASoUAA0APt1apkyopSOiMAgBEBuJaACdMoR3JoADqrGiB9ofdOIzYAD+8AXzzX1TnB9SEwGzs3a8W+IWB3cP1zwSsL/unf5TMJmaHZ6t7H83NpjvWFz1hGq6GNtU+nXez1RCD2urA4FAAA=="
+  },
+  {
+   "id": "20251208-0929-4adac820",
+   "hash": "4adac820",
+   "date": "2025-12-08",
+   "time": "09:29",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "70 mm · f/2.8 · 1/1000 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 6,
+   "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADwBQCdASoUAB4APt1iq08opaQiKAqpEBuJYgCdIJPBncrLkRMB935pAJgaree9H8vlPgRWMI9qSAD+6qk/QPiaTdZeWClE7GMUGtTkB5J1H3etpo0fJoH10/6t5eYJyjUp8NEx7viHAxk2kSm+glPn2irwDithBH4AxwyR3/zGthI4K9YlDFUYbeOs/15R47ip7ihmQnqQA9faUWqShJULhCukFoWRro+NDrry2M59AAAA"
+  },
+  {
+   "id": "20251208-0945-e7608c84",
+   "hash": "e7608c84",
+   "date": "2025-12-08",
+   "time": "09:45",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "70 mm · f/4 · 1/640 s · ISO 160",
+   "batch": "mxnr5d30",
+   "seq": 19,
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoUAA0APt1apkyopSOiMAgBEBuJZgCdMoABuA61/bTbxiAA/VCrAbMKMSXlM2o5k9PC1VTZnYbmn4RAb1j6ZtLrrMyKy6h1lMsrIdoW5VpQRMfi8wiPDK+EOBc8ijMIpEg9FX8iUhakAAAA"
+  },
+  {
+   "id": "20251208-1141-966d915c",
+   "hash": "966d915c",
+   "date": "2025-12-08",
+   "time": "11:41",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "44 mm · f/7.1 · 1/20 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 7,
+   "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoUAA0APt1apkyopSOiMAgBEBuJYwAAPG07YoyX/tuyC44AAP7tqNrXycyncGuQGUoVI4qD7twmkTRf51X1psYNvt/EQFsT8Gc3lb0APANq0RAA"
+  },
+  {
+   "id": "20251208-1149-bec30464",
+   "hash": "bec30464",
+   "date": "2025-12-08",
+   "time": "11:49",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "70 mm · f/2.8 · 1/200 s · ISO 125",
+   "batch": "mxnr5d30",
+   "seq": 8,
+   "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADwBQCdASoUAB4APt1cpUyopSOiMAgBEBuJbACpI2uB1X/IaLzF316JF4twh7aIlUUO8sTDavH7gADifNQ4abiDs2Ds3dkgS6r5Vsd0l3E74W9LGPaFY9JSq77MZ4RD82h47zLySeljdp/gUxfiVxIEoqEYZ1BtXBSjINYItllA/84/bck5624Sk34S/WuW0JP2WNixoEGq+lguB6KrxnQYzr3ye0H43L30tLUhKmw28g1KtBMJtnLxv8RLwGOeE1WLUzLXWqAAAA=="
+  },
+  {
+   "id": "20251208-1157-dab68938",
+   "hash": "dab68938",
+   "date": "2025-12-08",
+   "time": "11:57",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "40 mm · f/10 · 1/200 s · ISO 250",
+   "batch": "mxnr5d30",
+   "seq": 9,
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBQCdASoUAB4APt1gp04opaOiKA1REBuJYgCdABEIEy/IY6PfFg2j7ZtfnodsgZ0hE+YAAP7001sUEahhmkvENlmTimIT9kKK+GCVkCS1Tv5NwxqXW8lxy6CeINiRhY/BHhZtoHc7ReJZk+AFE0aVb4IY9ojimbC3IfgjhdM9k8fpZ5+AAA=="
+  },
+  {
+   "id": "20251208-1458-ee59f594",
+   "hash": "ee59f594",
+   "date": "2025-12-08",
+   "time": "14:58",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "67 mm · f/2.8 · 1/125 s · ISO 6400",
+   "batch": "mxnr5d30",
+   "seq": 10,
+   "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoUAA0APt1apkyopSOiMAgBEBuJYgC7AB3+RvIvXG7dECAA/mPOVMuCfaaQfzL7NNkYV9QM8bVQBl4ZUle+dhmd7IWga06UJob80btnZF+tiksNxgjRJa/0U2043zU8zAAAAA=="
+  },
+  {
+   "id": "20251209-0132-e50a15c2",
+   "hash": "e50a15c2",
+   "date": "2025-12-09",
+   "time": "01:32",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1152,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "30 mm · f/5 · 1/2 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 1,
+   "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoUAAsAPt1cpkyopSOiMAgBEBuJYgCw7CIBv/fsMmNNLb4TQAD+7ahhtkF5IJifht+1/UXzamfSzCuVaVoXgAczGVNphrbg5etqlIx9kpTQfAWwSWmK0mEAAAA="
+  },
+  {
+   "id": "20251209-0137-37ced844",
+   "hash": "37ced844",
+   "date": "2025-12-09",
+   "time": "01:37",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "24 mm · f/2.8 · 1/125 s · ISO 5000",
+   "batch": "mxnr5d30",
+   "seq": 17,
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoUAA0APt1cpkyopSOiMAgBEBuJQBOmUABAEWi2o3i0yTkqgAD+rGtcYBR9eQDwcbQzdMje8pwVwWGoll7U3uqNjLj5pnEIe8QjoU/bNLeAZI91rSV7TgEq/r8jCmYiBggG+aCRz7PVoAAA"
+  },
+  {
+   "id": "20251209-0157-4441335c",
+   "hash": "4441335c",
+   "date": "2025-12-09",
+   "time": "01:57",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "70 mm · f/9 · 1/60 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 12,
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBQCdASoUAB4APt1eqU2opSQiKA1REBuJagCdMtVBar+AUFefyBJyhFuIp2BnrJdhrUY4FFtAAP7nKbJrtp7C+5d5b3hy5hCJopfL2lVvqfKyG/vRupfGR8a1A1NLdszblEn39m1Ptx1osH0vfiUvidRV/46+IQGXtygZl73a106G/7FgQGjIPeP6HvyXZRYAAA=="
+  },
+  {
+   "id": "20251209-0203-fedcf5ff",
+   "hash": "fedcf5ff",
+   "date": "2025-12-09",
+   "time": "02:03",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "26 mm · f/11 · 1/25 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 11,
+   "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoUAA0APt1apkyopSOiMAgBEBuJQBOgBDuHMXvOyC81t0wAAPjjfJcNToHta0e4z9maF4+z1uFNWgJ9M6BvuH7WCzHrpuweeEnUmkm/BsO1Wo+VFTs2o2j5AMNpXVTCyiYMvpVBQmIacgycGAA="
+  },
+  {
+   "id": "20251209-0210-bd633e6a",
+   "hash": "bd633e6a",
+   "date": "2025-12-09",
+   "time": "02:10",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "70 mm · f/14 · 1/640 s · ISO 80",
+   "batch": "mxnr5d30",
+   "seq": 13,
+   "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwBQCdASoUAB4APt1cpkyopSOiMAgBEBuJZgCdMoR/gNS1kC6Kl3ufmn4yREY0JCuug5YoRbNs9AD+gxxffZaJGmhVTfCk/010g/PgRreyFr2Fh4/v1oexL+dDIr1rnoUIYTBC+D0ie9FVxUueRJiZJgj3WAkMzs7aXf/42QPks82mLtYJH0USks5wxSaawmbP68W9zLdSyX+y+uU1SyHWgAA="
+  },
+  {
+   "id": "20251209-0213-30d663a1",
+   "hash": "30d663a1",
+   "date": "2025-12-09",
+   "time": "02:13",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "43 mm · f/4.5 · 1/640 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 14,
+   "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACwBQCdASoUAB4APtVaokyoJSMiMAwBABqJYgCdITYDA3x+CDR0X02mkSysOHcyXVsF5Rl/uQAA/urVrnQUoI3V2tx1FJ6qtaVNwd1Ra2TRXtNTQRjIMwK+JSKV0CvL12xYR9EHT3CjxkDkmXpudq6sbZ13BSPhNTYjpVnjpg4T06ONhZbEyZme3jH6ZzAcS5ixs03vWzctmiFSYIOyv68/S7jE0Y0nFMWhzRzBRAAAAA=="
+  },
+  {
+   "id": "20251209-0221-97761768",
+   "hash": "97761768",
+   "date": "2025-12-09",
+   "time": "02:21",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "70 mm · f/2.8 · 1/800 s · ISO 200",
+   "batch": "mxnr5d30",
+   "seq": 20,
+   "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBQCdASoUAB4APt1cp06opKMiMBgIARAbiWQAsOw0cAV3SaoFHlEkOClBiVVLsq1okAAA/vcGWi9MOolE/XYUcbLSBz6Blwd0rWYFUALjDakCaJvNPmBAyiBVYxllosZOezs3rHKyApb7x7fr7LYb2aQ0wzVKi1e9hqutdrSYk85yvTbXlt7FsEB+vWhVJV2Z7g3WaUzXsmWqYCpoXL/SrfUP3+v3VZAKJ5+ss8eVjLVBN0P2VoLJG+2Ga3l+PqgYhgAA"
+  },
+  {
+   "id": "20251209-0231-81417e13",
+   "hash": "81417e13",
+   "date": "2025-12-09",
+   "time": "02:31",
+   "stop": "antigua",
+   "w": 2048,
+   "h": 1365,
+   "sizes": [
+    640,
+    1280,
+    2048
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "45 mm · f/6.3 · 1/1000 s · ISO 160",
+   "batch": "mxnr5d30",
+   "seq": 15,
+   "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoUAA0APt1apkyopSOiMAgBEBuJQBOgBDuQpX+4MG+q+nTAAP7iLq5JLU/5dPwtN5qBFnwdzpy5oFxkyT+ngmN63LWLIsnbpbSd6wWtmJd43rQ+LVwty2ME7HOSAAAA"
+  },
+  {
+   "id": "20251209-0709-b26ecc86",
+   "hash": "b26ecc86",
+   "date": "2025-12-09",
+   "time": "07:09",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "41 mm · f/2.8 · 1/640 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 21,
+   "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBQCdASoUAB4APt1eokyopSMiMBgMARAbiWMArwwQPyeyJKof4O22K/e4dm2caQXbTkEMAP7d7JdWKuZiCd27DJafvZQeEd/9ghi3tHMbqO3AcfZNR+OmDuSm5RG8WDXkdi98yjYmp6MuZm79mlk05VGaUJ5AOLp04jtwaWrDjbsZNacAV9BJg7CJkRIhkrEvuqOSAAA="
+  },
+  {
+   "id": "20251209-0717-09e5a4f5",
+   "hash": "09e5a4f5",
+   "date": "2025-12-09",
+   "time": "07:17",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "24 mm · f/5 · 1/125 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 18,
+   "lqip": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAABwBQCdASoUAB4APt1cqU6opKOiMBgIARAbiWIAsQzmRGMhePjxznqRuBd3fMluOZ3PYOTYAP7yKd6ZXF71R38CP2G7LG9XUXA6tDaEvG7m5MSU52kt4jO3X6sDW2zVBu9FjRkHVAjzyhS6Y3ifNha071kBrMLluOC+XuejBlh1M1y40s0GGtlFxgtIDdxA8MY0v6nk8aHsIuFkaiSUZN8JA9BNbhHHkEeIxmrRCwanpzfpjwMnfWCyV/jaRm7CszWyjQ7pnIpxEwAA"
+  },
+  {
+   "id": "20251209-0718-6c38849c",
+   "hash": "6c38849c",
+   "date": "2025-12-09",
+   "time": "07:18",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "61 mm · f/5 · 1/250 s · ISO 100",
+   "batch": "mxnr5d30",
+   "seq": 16,
+   "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACwBQCdASoUAB4APt1ep0yopSOiMAgBEBuJQBXHp3BcWlmRuuB/vJbZVLtAkY9ngAALXo/dcQAA/t1BNhWLwEhdGnZVz3Mrr+U9Xk/mUY3n/5MzhhTmuigq9gRWJ9OyFJdJgIF05E/4xQSj+DhP0Yhq3GJnZjOl7vzy8QN4wjheUExt2vKpwc0z1A4YUl83xoOMHiTXsdMQpY6cfW0XzguL+pY9HHYVlANtlRwrc1BjRNZQh68qY6QpjRYK5QAA"
+  },
+  {
    "id": "20261130-1454-09b9a831",
    "hash": "09b9a831",
    "date": "2026-11-30",
@@ -1081,6 +1521,193 @@
     "gzjnx7",
     "k14p1r",
     "omfbp4"
+   ],
+   "captions": {}
+  },
+  "atitlan": {
+   "blocks": [
+    {
+     "id": "r45s0v",
+     "t": "single",
+     "p": [
+      "e50a15c2"
+     ]
+    },
+    {
+     "id": "q2h5v4",
+     "t": "text",
+     "h": "Not quite yet. Gotta get there first.",
+     "b": "And there's probably no better way of doing so than with Quetzaltrekkers ♥"
+    },
+    {
+     "id": "lj4j9e",
+     "t": "single",
+     "p": [
+      "8cbed1e2"
+     ]
+    },
+    {
+     "id": "q733rs",
+     "t": "single",
+     "p": [
+      "e7608c84"
+     ]
+    },
+    {
+     "id": "bfrl0a",
+     "t": "text",
+     "h": "Three days of hiking...",
+     "b": "Up and down, down and up, sometimes 'Guatemalan flat, not Dutch flat'. Through cornfields that have mostly passed their expiration dates, dense forests and small towns."
+    },
+    {
+     "id": "n8ihse",
+     "t": "single",
+     "p": [
+      "932447ff"
+     ]
+    },
+    {
+     "id": "0q1c4q",
+     "t": "row",
+     "p": [
+      "8d668f43",
+      "eda1e682"
+     ]
+    },
+    {
+     "id": "773w6h",
+     "t": "tall",
+     "p": [
+      "4adac820"
+     ]
+    },
+    {
+     "id": "9rpza9",
+     "t": "single",
+     "p": [
+      "ee59f594"
+     ]
+    },
+    {
+     "id": "i4z0a0",
+     "t": "photo-text",
+     "p": [
+      "bec30464"
+     ],
+     "side": "left",
+     "h": "Why some of the towns we pass through seem rather 'rich' in comparison?",
+     "b": "'They've been built by families who've separated. Some of them have migrated to the U.S. to work three jobs, 6-7 days a week'. \n\nDana, one of our three guides."
+    },
+    {
+     "id": "17il6a",
+     "t": "single",
+     "p": [
+      "61e39d27"
+     ]
+    },
+    {
+     "id": "jnzz7h",
+     "t": "text",
+     "h": "The tradeoff.",
+     "b": "Some of them haven't seen their families in years, often decades. One half can't get into the U.S., the other can't get out. Because once you're out, there's no getting in again. "
+    },
+    {
+     "id": "u7qike",
+     "t": "single",
+     "p": [
+      "81417e13"
+     ]
+    },
+    {
+     "id": "tuvdr8",
+     "t": "text",
+     "h": "Day three takes us upon the 'Indian Nose' viewpoint",
+     "b": "Yep. That's racist. The very early rise is more than worth it. Accompanied by delicious banana bread, that our guides somehow got up the mountain again, we make some new, three and a half pawed friends."
+    },
+    {
+     "id": "v05xty",
+     "t": "single",
+     "p": [
+      "fedcf5ff"
+     ]
+    },
+    {
+     "id": "4524nx",
+     "t": "row",
+     "p": [
+      "37ced844",
+      "97761768"
+     ]
+    },
+    {
+     "id": "gfmvyp",
+     "t": "single",
+     "p": [
+      "30d663a1"
+     ]
+    },
+    {
+     "id": "m6asfe",
+     "t": "single",
+     "p": [
+      "bd633e6a"
+     ]
+    },
+    {
+     "id": "0bq1y6",
+     "t": "quote",
+     "h": "Fuego being fuego "
+    },
+    {
+     "id": "tkvbus",
+     "t": "single",
+     "p": [
+      "4441335c"
+     ]
+    },
+    {
+     "id": "exnu62",
+     "t": "single",
+     "p": [
+      null
+     ]
+    },
+    {
+     "id": "cm9dm6",
+     "t": "photo-text",
+     "p": [
+      "09e5a4f5"
+     ],
+     "side": "left",
+     "h": "Very rare selfie to prove that I'm actually there. ",
+     "b": ""
+    },
+    {
+     "id": "8j525q",
+     "t": "single",
+     "p": [
+      "6c38849c"
+     ]
+    },
+    {
+     "id": "tbu0hv",
+     "t": "text",
+     "h": "We finish in San  Pedro la Laguna",
+     "b": "And the culture shock is real. There's nothing that reminds you so distinctly of you being back in the center of tourism than a bunch of drunk, shouting Brits.\n"
+    },
+    {
+     "id": "kaq9qd",
+     "t": "single",
+     "p": [
+      "b26ecc86"
+     ]
+    },
+    {
+     "id": "zjhyq5",
+     "t": "text",
+     "h": "'No Quetzal hike without a bit of dog drama'",
+     "b": "This one followed us all the way down and proceeded to run after our truck for a minimum of 5 minutes on his three paws. \nHearts were broken that day."
+    }
    ],
    "captions": {}
   },
