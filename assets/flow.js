@@ -194,7 +194,7 @@ function build() {
   let prevB = rbBot, sti = 0, run = 0, lastY = rbBot;
   F = {};
   const soft = PL ? 28 : 64;
-  TUBES = []; let since = 9;
+  TUBES = []; let since = 9; const FLIPS = [];
   rows.forEach((row, ri) => {
     if (F.rw) return;
     if (row.kind === 'div') {
@@ -236,7 +236,7 @@ function build() {
     {
       /* a thin gap between rows only allows a short hop (it runs along photo edges), so pick something close by */
       /* down one margin past a couple of photos: now and then cross over to the other side, through the thin gap between two photos */
-      const flip = tight && row.kind === 'blk' && cur && cur.t !== 'i' && cur.s && run >= 1 && rr() < .5;
+      const flip = tight && row.kind === 'blk' && cur && cur.t !== 'i' && cur.s && (run >= 2 || (run >= 1 && rr() < .55));
       const reach = flip ? 1e9 : tight ? colW * (PL ? .8 : .8) : 1e9;   /* along the thin gap between rows, then into the next photo gap */
       const ok = row.ch.filter(q => q === cur || Math.abs(Math.max(q.lo, Math.min(q.hi, x)) - x) < reach);
       const ins = ok.filter(q => q.t === 'i');
@@ -245,12 +245,27 @@ function build() {
         c = fr; const lo = fr.lo + 30, hi = Math.min(fr.hi - 22, colR - 26);
         nx = hi > lo ? clamp(x + (rr() - .5) * 120, lo, hi) : (fr.lo + fr.hi) / 2;
       } else if (flip && !ins.length) {
-        c = row.ch.find(q => q.s === -cur.s) || cur;
+        /* straight across through the thin gap, turning tightly at both margins, so it never cuts into a photo */
+        const o = row.ch.find(q => q.s === -cur.s);
+        if (o) {
+          const gm = (prevB + row.top) / 2, nx2 = o.s < 0 ? Math.max(o.lo + 3, edgeL + 4) + rr() * Math.max(0, Math.min(o.hi, colL - 4) - Math.max(o.lo + 3, edgeL + 4)) : Math.max(o.lo, colR + 4) + rr() * Math.max(0, Math.min(o.hi - 3, edgeR - 4) - Math.max(o.lo, colR + 4));
+          const rad = Math.max(4, Math.min(PL ? 10 : 22, Math.abs(x - (cur.s < 0 ? colL : colR)) - 1, Math.abs(nx2 - (o.s < 0 ? colL : colR)) - 1));
+          W.push({x, y: gm - rad - 4}, {x, y: gm, r: rad}, {x: nx2, y: gm, r: rad});
+          FLIPS.push(gm);
+          run = 0; x = nx2; prevB = gm + rad + 4; lastY = gm; sti++;
+          W.push({x, y: prevB});
+          /* then on down beside this row */
+          W.push({x, y: row.top + 1, tag: 'st' + sti});
+          prevB = row.bot; return;
+        }
+        c = cur;
       } else if (ins.length && rr() < .97) { ins.sort((a, b) => Math.abs((a.lo + a.hi) / 2 - x) - Math.abs((b.lo + b.hi) / 2 - x)); c = ins[rr() < .75 ? 0 : ins.length - 1]; }
       else {
         const others = ok.filter(q => q.t !== 'i');
         const same = others.find(q => near(q, x));
-        c = same && run < 2 && rr() < .55 ? same : (others.filter(q => q !== same)[0] || same || others[0] || cur || row.ch[0]);
+        /* coming out of a gap between photos: head for the nearer margin (not always the left one) */
+        const byNear = others.slice().sort((a, b) => Math.abs((a.lo + a.hi) / 2 - x) - Math.abs((b.lo + b.hi) / 2 - x));
+        c = same && run < 2 && rr() < .55 ? same : (!same && byNear[0]) || (others.filter(q => q !== same)[0] || same || others[0] || cur || row.ch[0]);
       }
       if (!fr) nx = c === cur && c.t === 'i' ? x : xIn(c);
     }
@@ -296,7 +311,9 @@ function build() {
   }, lw, i => {   /* no smoothing on the lagoon, sea, sinkhole and runway, so the stream meets them exactly */
     const l = R.L[i]; let d = 1e9;
     for (const [a, b] of [[S.l1A, S.l1B], [S.l2A, S.l2B], [S.skA, S.skB], [S.rwA, S.rwB]]) if (a < 1e8) d = Math.min(d, l < a ? a - l : l > b ? l - b : 0);
-    return Math.floor(d / 4);
+    let k = Math.floor(d / 4);
+    for (const g of FLIPS) { const dy = Math.abs(R.Y[i] - g); if (dy < 40) k = Math.min(k, 1 + Math.floor(dy / 10)); }   /* keep the turns at a crossing tight */
+    return k;
   });
   MAIN.cor = cor; MAIN.toMain = l => l;
 
