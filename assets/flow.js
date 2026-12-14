@@ -235,13 +235,17 @@ function build() {
     const cur = row.ch.find(q => near(q, x));
     {
       /* a thin gap between rows only allows a short hop (it runs along photo edges), so pick something close by */
-      const reach = tight ? colW * (PL ? .8 : .8) : 1e9;   /* along the thin gap between rows, then into the next photo gap */
+      /* down one margin past a couple of photos: now and then cross over to the other side, through the thin gap between two photos */
+      const flip = tight && row.kind === 'blk' && cur && cur.t !== 'i' && cur.s && run >= 1 && rr() < .5;
+      const reach = flip ? 1e9 : tight ? colW * (PL ? .8 : .8) : 1e9;   /* along the thin gap between rows, then into the next photo gap */
       const ok = row.ch.filter(q => q === cur || Math.abs(Math.max(q.lo, Math.min(q.hi, x)) - x) < reach);
       const ins = ok.filter(q => q.t === 'i');
       const fr = row.kind === 'head' && row.ch[1].t === 'f' && row.ch[1].hi - row.ch[1].lo > 80 ? row.ch[1] : null;
       if (fr) {   /* past a place name: keep going through the open space beside it instead of looping around it */
         c = fr; const lo = fr.lo + 30, hi = Math.min(fr.hi - 22, colR - 26);
         nx = hi > lo ? clamp(x + (rr() - .5) * 120, lo, hi) : (fr.lo + fr.hi) / 2;
+      } else if (flip && !ins.length) {
+        c = row.ch.find(q => q.s === -cur.s) || cur;
       } else if (ins.length && rr() < .97) { ins.sort((a, b) => Math.abs((a.lo + a.hi) / 2 - x) - Math.abs((b.lo + b.hi) / 2 - x)); c = ins[rr() < .75 ? 0 : ins.length - 1]; }
       else {
         const others = ok.filter(q => q.t !== 'i');
