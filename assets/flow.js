@@ -194,7 +194,7 @@ function build() {
   let prevB = rbBot, sti = 0, run = 0, lastY = rbBot;
   F = {};
   const soft = PL ? 28 : 64;
-  TUBES = []; let since = 9; const FLIPS = [];
+  TUBES = []; let since = 9;
   rows.forEach((row, ri) => {
     if (F.rw) return;
     if (row.kind === 'div') {
@@ -245,17 +245,21 @@ function build() {
         c = fr; const lo = fr.lo + 30, hi = Math.min(fr.hi - 22, colR - 26);
         nx = hi > lo ? clamp(x + (rr() - .5) * 120, lo, hi) : (fr.lo + fr.hi) / 2;
       } else if (flip && !ins.length) {
-        /* straight across through the thin gap, turning tightly at both margins, so it never cuts into a photo */
+        /* cross to the other margin with a round S-bend: below text through the open room, between photos through the gap */
         const o = row.ch.find(q => q.s === -cur.s);
         if (o) {
-          const gm = (prevB + row.top) / 2, nx2 = o.s < 0 ? Math.max(o.lo + 3, edgeL + 4) + rr() * Math.max(0, Math.min(o.hi, colL - 4) - Math.max(o.lo + 3, edgeL + 4)) : Math.max(o.lo, colR + 4) + rr() * Math.max(0, Math.min(o.hi - 3, edgeR - 4) - Math.max(o.lo, colR + 4));
-          const rad = Math.max(4, Math.min(PL ? 10 : 22, Math.abs(x - (cur.s < 0 ? colL : colR)) - 1, Math.abs(nx2 - (o.s < 0 ? colL : colR)) - 1));
-          W.push({x, y: gm - rad - 4}, {x, y: gm, r: rad}, {x: nx2, y: gm, r: rad});
-          FLIPS.push(gm);
-          run = 0; x = nx2; prevB = gm + rad + 4; lastY = gm; sti++;
-          W.push({x, y: prevB});
-          /* then on down beside this row */
-          W.push({x, y: row.top + 1, tag: 'st' + sti});
+          const nx2 = o.s < 0 ? Math.max(o.lo + 3, edgeL + 4) + rr() * Math.max(0, Math.min(o.hi, colL - 4) - Math.max(o.lo + 3, edgeL + 4)) : Math.max(o.lo, colR + 4) + rr() * Math.max(0, Math.min(o.hi - 3, edgeR - 4) - Math.max(o.lo, colR + 4));
+          const pe = rows[ri - 1] && rows[ri - 1].el, isText = pe && (pe.classList.contains('note') || pe.classList.contains('stop-head'));
+          const tb = isText ? Math.max(...[...pe.querySelectorAll('.q, .body, h2, .meta')].map(e => textBox(e).bottom + sy).filter(v => v > 0), 0) : 0;
+          const y0 = isText ? Math.max(tb + (PL ? 14 : 22), lastY + 10) : 0, y1 = row.top + (PL ? 30 : 50);
+          if (isText && y1 - y0 >= (PL ? 70 : 110)) {
+            W.push({x, y: y0}, {x: nx2, y: y1, S: true});
+            sti++; run = 0; x = nx2; prevB = row.bot; lastY = y1; return;
+          }
+          /* between two photos: one long, round S-bend through the gap; it may brush the photos' corners on the way */
+          const gm = (prevB + row.top) / 2, span = PL ? 46 : 80;
+          W.push({x, y: Math.max(gm - span, lastY + 4)}, {x: nx2, y: gm + span, S: true});
+          sti++; run = 0; x = nx2; lastY = gm + span;
           prevB = row.bot; return;
         }
         c = cur;
@@ -312,7 +316,6 @@ function build() {
     const l = R.L[i]; let d = 1e9;
     for (const [a, b] of [[S.l1A, S.l1B], [S.l2A, S.l2B], [S.skA, S.skB], [S.rwA, S.rwB]]) if (a < 1e8) d = Math.min(d, l < a ? a - l : l > b ? l - b : 0);
     let k = Math.floor(d / 4);
-    for (const g of FLIPS) { const dy = Math.abs(R.Y[i] - g); if (dy < 40) k = Math.min(k, 1 + Math.floor(dy / 10)); }   /* keep the turns at a crossing tight */
     return k;
   });
   MAIN.cor = cor; MAIN.toMain = l => l;
