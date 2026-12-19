@@ -65,7 +65,74 @@
     "0ced2991"
    ],
    "side": "left"
+  },
+  {
+   "id": "t91mjh",
+   "t": "row",
+   "p": [
+    "dcb6dc33",
+    "8400d72c"
+   ]
+  },
+  {
+   "id": "ec59em",
+   "t": "mosaic",
+   "p": [
+    "9aab34be",
+    "5d131670",
+    "bbd25e27"
+   ],
+   "side": "left"
+  },
+  {
+   "id": "yj5pls",
+   "t": "text",
+   "h": "Shit weather, sick wildlife",
+   "b": "Keel-billed toucans, spider monkeys, turkeys (?!?), white-nosed coatis that got a bit too domesticated and keep ending up as Jaguar snacks :(. Worth the 2 AM alarm.\n"
+  },
+  {
+   "id": "rld1a6",
+   "t": "row",
+   "p": [
+    "26b26857",
+    "08298c6e"
+   ]
+  },
+  {
+   "id": "2yb48y",
+   "t": "row",
+   "p": [
+    "56ebc732",
+    "d0b4c661"
+   ]
+  },
+  {
+   "id": "3n3hmi",
+   "t": "row",
+   "p": [
+    "b91e6f50",
+    "0ced2991"
+   ]
   }
+ ],
+ "desktop": [
+  "t91mjh",
+  "ec59em",
+  "yj5pls",
+  "rld1a6",
+  "2yb48y",
+  "3n3hmi"
+ ],
+ "phone": [
+  "ouhy05",
+  "n6j3oz",
+  "yei13u",
+  "ialrq5",
+  "mrzgkd",
+  "obsryk",
+  "yo2ubk",
+  "0hf59o",
+  "m51qlp"
  ],
  "captions": {}
 }
