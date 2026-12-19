@@ -1,0 +1,71 @@
+{
+ "blocks": [
+  {
+   "id": "ouhy05",
+   "t": "single",
+   "p": [
+    "dcb6dc33"
+   ]
+  },
+  {
+   "id": "n6j3oz",
+   "t": "single",
+   "p": [
+    "8400d72c"
+   ]
+  },
+  {
+   "id": "yei13u",
+   "t": "single",
+   "p": [
+    "9aab34be"
+   ]
+  },
+  {
+   "id": "ialrq5",
+   "t": "single",
+   "p": [
+    "5d131670"
+   ]
+  },
+  {
+   "id": "mrzgkd",
+   "t": "single",
+   "p": [
+    "bbd25e27"
+   ]
+  },
+  {
+   "id": "obsryk",
+   "t": "text",
+   "h": "Shit weather, sick wildlife",
+   "b": "Keel-billed toucans, spider monkeys, turkeys (?!?), white-nosed coatis that got a bit too domesticated and keep ending up as Jaguar snacks :(. Worth the 2 AM alarm.\n"
+  },
+  {
+   "id": "yo2ubk",
+   "t": "single",
+   "p": [
+    "26b26857"
+   ]
+  },
+  {
+   "id": "0hf59o",
+   "t": "row",
+   "p": [
+    "08298c6e",
+    "56ebc732"
+   ]
+  },
+  {
+   "id": "m51qlp",
+   "t": "mosaic",
+   "p": [
+    "d0b4c661",
+    "b91e6f50",
+    "0ced2991"
+   ],
+   "side": "left"
+  }
+ ],
+ "captions": {}
+}
