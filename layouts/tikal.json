@@ -1,10 +1,10 @@
 {
  "blocks": [
   {
-   "id": "ouhy05",
+   "id": "jnchl9",
    "t": "single",
    "p": [
-    "dcb6dc33"
+    "37383c6d"
    ]
   },
   {
@@ -57,6 +57,13 @@
    ]
   },
   {
+   "id": "6z4h0p",
+   "t": "single",
+   "p": [
+    "5818cb56"
+   ]
+  },
+  {
    "id": "m51qlp",
    "t": "mosaic",
    "p": [
@@ -67,15 +74,22 @@
    "side": "left"
   },
   {
-   "id": "t91mjh",
+   "id": "furrbo",
+   "t": "single",
+   "p": [
+    null
+   ]
+  },
+  {
+   "id": "u3mgzm",
    "t": "row",
    "p": [
-    "dcb6dc33",
+    "37383c6d",
     "8400d72c"
    ]
   },
   {
-   "id": "ec59em",
+   "id": "jopdpd",
    "t": "mosaic",
    "p": [
     "9aab34be",
@@ -85,13 +99,13 @@
    "side": "left"
   },
   {
-   "id": "yj5pls",
+   "id": "l2e9jv",
    "t": "text",
    "h": "Shit weather, sick wildlife",
    "b": "Keel-billed toucans, spider monkeys, turkeys (?!?), white-nosed coatis that got a bit too domesticated and keep ending up as Jaguar snacks :(. Worth the 2 AM alarm.\n"
   },
   {
-   "id": "rld1a6",
+   "id": "vyykpd",
    "t": "row",
    "p": [
     "26b26857",
@@ -99,15 +113,16 @@
    ]
   },
   {
-   "id": "2yb48y",
+   "id": "g9nnpe",
    "t": "row",
    "p": [
     "56ebc732",
+    "5818cb56",
     "d0b4c661"
    ]
   },
   {
-   "id": "3n3hmi",
+   "id": "04a5a5",
    "t": "row",
    "p": [
     "b91e6f50",
@@ -116,15 +131,15 @@
   }
  ],
  "desktop": [
-  "t91mjh",
-  "ec59em",
-  "yj5pls",
-  "rld1a6",
-  "2yb48y",
-  "3n3hmi"
+  "u3mgzm",
+  "jopdpd",
+  "l2e9jv",
+  "vyykpd",
+  "g9nnpe",
+  "04a5a5"
  ],
  "phone": [
-  "ouhy05",
+  "jnchl9",
   "n6j3oz",
   "yei13u",
   "ialrq5",
@@ -132,7 +147,9 @@
   "obsryk",
   "yo2ubk",
   "0hf59o",
-  "m51qlp"
+  "6z4h0p",
+  "m51qlp",
+  "furrbo"
  ],
  "captions": {}
 }
