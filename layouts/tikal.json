@@ -64,23 +64,6 @@
    ]
   },
   {
-   "id": "m51qlp",
-   "t": "mosaic",
-   "p": [
-    "d0b4c661",
-    "b91e6f50",
-    "0ced2991"
-   ],
-   "side": "left"
-  },
-  {
-   "id": "furrbo",
-   "t": "single",
-   "p": [
-    null
-   ]
-  },
-  {
    "id": "u3mgzm",
    "t": "row",
    "p": [
@@ -128,6 +111,21 @@
     "b91e6f50",
     "0ced2991"
    ]
+  },
+  {
+   "id": "hylo6q",
+   "t": "row",
+   "p": [
+    "b91e6f50",
+    "0ced2991"
+   ]
+  },
+  {
+   "id": "bg8hzn",
+   "t": "single",
+   "p": [
+    "d0b4c661"
+   ]
   }
  ],
  "desktop": [
@@ -148,8 +146,8 @@
   "yo2ubk",
   "0hf59o",
   "6z4h0p",
-  "m51qlp",
-  "furrbo"
+  "hylo6q",
+  "bg8hzn"
  ],
  "captions": {}
 }
