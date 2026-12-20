@@ -1340,6 +1340,26 @@
    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwBACdASoUAB4APslYoEynpaMiN/qoAPAZCWcAzNAh30RU4svMDASq4pGavNEAAP7y85DpXE+qBZn6yLU2AySOoSr0aMlHr3GDXEB1TnDtBuvgOsWDvDgSdmmvyhVubUEp5Pw/KGM6e5hdcq80V4AA"
   },
   {
+   "id": "20251217-0344-37383c6d",
+   "hash": "37383c6d",
+   "date": "2025-12-17",
+   "time": "03:44",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "25 mm · f/5.6 · 1/320 s · ISO 160",
+   "batch": "mxw5o6lg",
+   "seq": 0,
+   "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBQCdASoUAB4APt1gqE6opSOiMBgIARAbiUAZEwIXHLSI6k1ofS74I5VrhF9yxnUKAAD+9Ct5miLVeVbZ/m/yYvGvt2JDYH+D9cqeh42eLxQ9va9bJKrrDeeWNvZoFS75773Sn2TFSbqbByU/LNTBC2NSAt2dV4B8JwXfKB4cNgJvAwny13BjZ3OGZU3rrv4D8rX9VXK78ewAAAA="
+  },
+  {
    "id": "20251217-0344-dcb6dc33",
    "hash": "dcb6dc33",
    "date": "2025-12-17",
@@ -1358,6 +1378,26 @@
    "batch": "mxukknan",
    "seq": 8,
    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACQBACdASoUAB4APt1irU8opaSiKAqpEBuJZQDNhBDlixBp4EqR89HXpavmBDgA/vQuBPSp2VvdxrpYK2HXQCdcfbnnBNzKHeTDsCNGWFy7l45iLPcKYX3tmlBtNrH06z5L+gdxXShm5SLnUh80DF+HVewMlwpbzzmBtOud7VRxy1KzxBSsYdwFCT/9/SdoAAA="
+  },
+  {
+   "id": "20251217-0433-5818cb56",
+   "hash": "5818cb56",
+   "date": "2025-12-17",
+   "time": "04:33",
+   "stop": "antigua",
+   "w": 1365,
+   "h": 2048,
+   "sizes": [
+    640,
+    1280,
+    1365
+   ],
+   "caption": "",
+   "size": "normal",
+   "exif": "400 mm · f/6.3 · 1/500 s · ISO 2000",
+   "batch": "mxw5o6lg",
+   "seq": 1,
+   "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBQCdASoUAB4APt1apUyopSOiMAgBEBuJQBdmarhpvXtNV3+041eqzh2JKToyB1ZReq7/IAD+8NF5pgrj0fvRb/bEELLaafbd3Ei/u6HY486QAZWHD0yTnWtqkuN8xDl/d3jCETf4bt36jiouo1uwxzniz0CzrlCkOU1+eV8ECisAT178dHmRGKbcqcDqTIXOVIYb6Qzq2uocd1CY2kF3gAA="
   },
   {
    "id": "20251217-0433-f3b60601",
@@ -2377,10 +2417,10 @@
   "tikal": {
    "blocks": [
     {
-     "id": "ouhy05",
+     "id": "jnchl9",
      "t": "single",
      "p": [
-      "dcb6dc33"
+      "37383c6d"
      ]
     },
     {
@@ -2433,6 +2473,13 @@
      ]
     },
     {
+     "id": "6z4h0p",
+     "t": "single",
+     "p": [
+      "5818cb56"
+     ]
+    },
+    {
      "id": "m51qlp",
      "t": "mosaic",
      "p": [
@@ -2443,15 +2490,22 @@
      "side": "left"
     },
     {
-     "id": "t91mjh",
+     "id": "furrbo",
+     "t": "single",
+     "p": [
+      null
+     ]
+    },
+    {
+     "id": "u3mgzm",
      "t": "row",
      "p": [
-      "dcb6dc33",
+      "37383c6d",
       "8400d72c"
      ]
     },
     {
-     "id": "ec59em",
+     "id": "jopdpd",
      "t": "mosaic",
      "p": [
       "9aab34be",
@@ -2461,13 +2515,13 @@
      "side": "left"
     },
     {
-     "id": "yj5pls",
+     "id": "l2e9jv",
      "t": "text",
      "h": "Shit weather, sick wildlife",
      "b": "Keel-billed toucans, spider monkeys, turkeys (?!?), white-nosed coatis that got a bit too domesticated and keep ending up as Jaguar snacks :(. Worth the 2 AM alarm.\n"
     },
     {
-     "id": "rld1a6",
+     "id": "vyykpd",
      "t": "row",
      "p": [
       "26b26857",
@@ -2475,15 +2529,16 @@
      ]
     },
     {
-     "id": "2yb48y",
+     "id": "g9nnpe",
      "t": "row",
      "p": [
       "56ebc732",
+      "5818cb56",
       "d0b4c661"
      ]
     },
     {
-     "id": "3n3hmi",
+     "id": "04a5a5",
      "t": "row",
      "p": [
       "b91e6f50",
@@ -2492,15 +2547,15 @@
     }
    ],
    "desktop": [
-    "t91mjh",
-    "ec59em",
-    "yj5pls",
-    "rld1a6",
-    "2yb48y",
-    "3n3hmi"
+    "u3mgzm",
+    "jopdpd",
+    "l2e9jv",
+    "vyykpd",
+    "g9nnpe",
+    "04a5a5"
    ],
    "phone": [
-    "ouhy05",
+    "jnchl9",
     "n6j3oz",
     "yei13u",
     "ialrq5",
@@ -2508,7 +2563,9 @@
     "obsryk",
     "yo2ubk",
     "0hf59o",
-    "m51qlp"
+    "6z4h0p",
+    "m51qlp",
+    "furrbo"
    ],
    "captions": {}
   },
