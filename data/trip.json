@@ -15,7 +15,7 @@
   {"id":"sanignacio","name":"San Ignacio","country":"Belize","from":"2026-12-20","to":"2026-12-23","alt":120},
   {"id":"hopkins","name":"Hopkins & Cockscomb","country":"Belize","from":"2026-12-23","to":"2026-12-27","alt":300},
   {"id":"caulker","name":"Caye Caulker","country":"Belize","from":"2026-12-27","to":"2026-12-29","alt":0},
-  {"id":"ragga","name":"Ragga sail & NYE in Hopkins","country":"Belize","from":"2026-12-29","to":"2027-01-02","alt":0},
+  {"id":"ragga","name":"Ragga sail "name":"Ragga sail & NYE in Hopkins" NYE on Caye Caulker","country":"Belize","from":"2026-12-29","to":"2027-01-02","alt":0},
   {"id":"puntagorda","name":"Punta Gorda","country":"Belize","from":"2027-01-02","to":"2027-01-04","alt":0},
   {"id":"livingston","name":"Livingston & Río Dulce","country":"Guatemala","from":"2027-01-04","to":"2027-01-05","alt":0},
   {"id":"copan","name":"Copán Ruinas","country":"Honduras","from":"2027-01-05","to":"2027-01-07","alt":600},
